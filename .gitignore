@@ -17,3 +17,4 @@ HofPreis-datasets/
 datasets/raw/
 .DS_Store
 *.joblib
+!datasets/processed/handlabel_template.csv
