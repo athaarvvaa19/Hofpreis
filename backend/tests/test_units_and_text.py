@@ -95,3 +95,12 @@ def test_not_a_size(name):
 def test_multipack_and_decimal_forms(name, qty, unit):
     s = parse_package_size(name)
     assert (s.quantity, s.base_unit) == (qty, unit)
+
+
+def test_chain_whitelist():
+    from app.data_collection.common import canonical_chain
+    assert canonical_chain("Aldi Süd") == ("ALDI", "discounter")
+    assert canonical_chain("tegut") == ("tegut", "supermarket")
+    assert canonical_chain("Müller") == ("Müller", "drugstore")
+    for junk in ("Bayern", "Durstlöscher", "Garbe Industrial Real Es"):
+        assert canonical_chain(junk) is None

@@ -30,6 +30,8 @@ def main() -> None:
 Produced by `python -m app.ml.matching.evaluate --seeds 42 43 44 45 46` and `python -m app.ml.matching.report`.
 Raw per-seed values: `matching-results-seeds.json`. None of the earlier slide numbers (F1 0.84 / 0.73, 1,491 matches, ~7,700 pairs) were reused or reproduced here.
 
+**Note (rebuilt before Sprint 3):** the 23 crowdsourced rows whose retailer label is not a retail chain ("Bayern" 18, "Yorma’s" 2, "Garbe Industrial Real Es", "Durstlöscher", "Bauernhof Eppinger" 1 each) are now excluded, so the pair set was rebuilt and all seeds rerun. The headline classifier's F1 moved from 0.830 to 0.825 (all other changes were within the seed spread). Figures quoted in the Sprint 2 report are superseded by this file.
+
 ## What was compared
 - **Embedding row:** the pretrained multilingual model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, downloaded from Hugging Face and used as is (cosine similarity of name embeddings, no fine-tuning). It is not an LSA stand-in.
 - **TF-IDF:** character 2-4-grams, fitted on train names only.

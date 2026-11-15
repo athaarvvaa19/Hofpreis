@@ -23,16 +23,28 @@ CHAINS = {
     "nahkauf": ("Nahkauf", "supermarket"), "hit": ("HIT", "supermarket"), "v-markt": ("V-MARKT", "supermarket"),
     "cap-markt": ("CAP-Markt", "supermarket"), "wez": ("WEZ", "supermarket"),
     "dm": ("dm", "drugstore"), "rossmann": ("Rossmann", "drugstore"),
+    # real chains that occur rarely in the data (checked by hand, 2026-11-15)
+    "feneberg": ("Feneberg", "supermarket"), "tegut": ("tegut", "supermarket"), "famila": ("Famila", "supermarket"),
+    "müller": ("Müller", "drugstore"), "mueller": ("Müller", "drugstore"),
+    # spelling variants
+    "aldi nord": ("ALDI", "discounter"), "e center": ("E-Center", "supermarket"), "edeka center": ("E-Center", "supermarket"),
 }
 
 
-def canonical_chain(raw_name: str) -> tuple[str, str]:
-    """(canonical chain name, chain type) for a retailer label as written in a source."""
-    return CHAINS.get(raw_name.strip().lower(), (raw_name.strip(), "supermarket"))
+def canonical_chain(raw_name: str) -> tuple[str, str] | None:
+    """(canonical chain name, chain type) for a retailer label, or None if the label is not a known chain.
+
+    This is a whitelist: labels such as "Bayern" or "Durstlöscher" appear in the crowdsourced data but are
+    not retail chains. Importers skip them and report each excluded label with its row count.
+    """
+    return CHAINS.get(raw_name.strip().lower())
 
 
 def get_chain(db: Session, raw_name: str, cache: dict) -> Chain:
-    name, ctype = canonical_chain(raw_name)
+    known = canonical_chain(raw_name)
+    if known is None:
+        raise ValueError(f"unknown retailer label {raw_name!r}: add it to CHAINS or exclude the row")
+    name, ctype = known
     if name in cache:
         return cache[name]
     chain = db.scalar(select(Chain).where(Chain.name == name))

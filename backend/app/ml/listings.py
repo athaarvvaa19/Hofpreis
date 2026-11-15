@@ -39,6 +39,7 @@ def load_crowd(base: Path | None = None) -> pd.DataFrame:
     hist = pd.read_csv(root / "price_history.csv", dtype={"ean_barcode": str})
     cat = {(r.retailer, r.product_name): r.category for r in prods.itertuples()}
     hist = hist[hist.price_eur.notna() & (hist.price_eur > 0)].copy()
+    hist = hist[hist.retailer.map(lambda r: canonical_chain(r) is not None)].copy()  # whitelist, as in the importer
     hist["chain"] = hist.retailer.map(lambda r: canonical_chain(r)[0])
     hist["chain_type"] = hist.retailer.map(lambda r: canonical_chain(r)[1])
     hist["ean"] = hist.ean_barcode.map(lambda v: None if pd.isna(v) else clean_ean(v))

@@ -69,6 +69,6 @@ def client(engine, db):
     from fastapi.testclient import TestClient
     from app.database.connection import get_db
     from app.main import app
-    app.dependency_overrides[get_db] = lambda: iter([db])
+    app.dependency_overrides[get_db] = lambda: db
     yield TestClient(app)   # no `with`: skips the app startup that targets the real database
     app.dependency_overrides.clear()

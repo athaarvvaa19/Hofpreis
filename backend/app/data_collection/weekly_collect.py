@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.data_collection.common import (get_chain, get_source, insert_prices, mark_imported, upsert_product)
+from app.data_collection.common import (canonical_chain, get_chain, get_source, insert_prices, mark_imported, upsert_product)
 from app.database.connection import SessionLocal, init_db
 from app.utils.text import clean_ean, normalize
 from app.utils.units import parse_package_size, unit_price
@@ -57,6 +57,8 @@ def parse_manual_rows(df: pd.DataFrame) -> tuple[list[dict], list[tuple[int, str
         chain, product = str(r["chain"]).strip(), str(r["product"]).strip()
         if not chain or chain == "nan" or not product or product == "nan":
             bad.append((n, "chain and product are required")); continue
+        if canonical_chain(chain) is None:
+            bad.append((n, f"unknown chain {chain!r}: add it to CHAINS in data_collection/common.py")); continue
         raw_ean = r.get("ean")
         ean = None if pd.isna(raw_ean) else clean_ean(str(raw_ean).strip())
         size_text = r.get("size")

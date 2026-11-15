@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.data_collection.common import (get_category, get_chain, get_source, insert_prices,
+from app.data_collection.common import (canonical_chain, get_category, get_chain, get_source, insert_prices,
                                         mark_imported, upsert_product)
 from app.database.connection import SessionLocal, init_db
 from app.utils.text import clean_ean, normalize
@@ -54,13 +54,16 @@ def run(repo_dir: str) -> dict:
     init_db()
     db = SessionLocal()
     chains, cats, prods = {}, {}, {}
-    stats = {"rows_read": len(history), "prices_inserted": 0, "skipped_bad_price": 0}
+    stats = {"rows_read": len(history), "prices_inserted": 0, "skipped_bad_price": 0, "excluded_labels": {}}
     try:
         src = get_source(db, **SOURCE)
         batch: list[dict] = []
         for r in history.itertuples(index=False):
             if pd.isna(r.price_eur) or r.price_eur <= 0:
                 stats["skipped_bad_price"] += 1
+                continue
+            if canonical_chain(r.retailer) is None:   # not a retail chain (e.g. "Bayern"): excluded and reported
+                stats["excluded_labels"][r.retailer] = stats["excluded_labels"].get(r.retailer, 0) + 1
                 continue
             chain = get_chain(db, r.retailer, chains)
             raw_cat = cat_lookup.get((r.retailer, r.product_name))
