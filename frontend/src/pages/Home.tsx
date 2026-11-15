@@ -4,6 +4,7 @@ import { Search, Info, LayoutGrid, List } from "lucide-react";
 import { api, euro, unitLabel, type CompareResponse, type SearchResponse, type Stats } from "../services/api";
 import PriceSource from "../components/PriceSource";
 import MatchBadge from "../components/MatchBadge";
+import FlagBadges from "../components/FlagBadges";
 
 const SUGGESTIONS = ["Tomatoes", "Milch", "Basmati rice", "Eggs", "Butter", "Bananas", "Käse", "Bread"];
 
@@ -109,7 +110,7 @@ export default function Home() {
                       {euro(c.cheapest_unit_price!)}<span className="text-base font-normal text-stone-500"> / {unitLabel(c.unit)}</span>
                     </div>
                     <div className="mt-1 text-sm text-stone-700"><Link to={`/product/${c.cheapest.id}`} className="underline">{c.cheapest.name}</Link> · {euro(c.cheapest.latest_price.price)}</div>
-                    <div className="mt-1"><MatchBadge level={c.cheapest.match_level} confidence={c.cheapest.match_confidence} /></div>
+                    <div className="mt-1 flex flex-wrap gap-1"><MatchBadge level={c.cheapest.match_level} confidence={c.cheapest.match_confidence} /><FlagBadges flags={c.cheapest.flags} /></div>
                     <div className="mt-2"><PriceSource p={c.cheapest.latest_price} /></div>
                     <div className="mt-1 text-xs text-stone-400">{c.matches} matching listings</div>
                   </div>

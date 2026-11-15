@@ -47,3 +47,13 @@ def test_compare_uses_group_ranks_known_sizes_and_shows_unknown_separately(clien
 def test_compare_falls_back_to_search_without_groups(client, seeded):
     r = client.get("/api/prices/compare", params={"q": "butter"}).json()
     assert r["mode"] == "search"
+
+
+def test_flags_exposed_in_detail_compare_and_matches(client, grouped):
+    d = client.get(f"/api/products/{grouped['a']}").json()
+    assert d["flags"]["version"].startswith("flags-") and "different dates and regions" in d["flags"]["caveat"]
+    assert d["flags"]["status"] == "not_enough_listings"          # a group of 3 comparable listings is below the minimum of 5
+    c = client.get("/api/prices/compare", params={"q": "butter"}).json()
+    assert all(ch["cheapest"]["flags"] is not None for ch in c["chains"])
+    m = client.get(f"/api/products/{grouped['a']}/matches").json()
+    assert all(x["product"]["flags"] is not None for x in m["matches"])

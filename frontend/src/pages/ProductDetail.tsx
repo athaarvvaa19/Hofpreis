@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import PriceSource from "../components/PriceSource";
 import MatchBadge from "../components/MatchBadge";
+import FlagBadges from "../components/FlagBadges";
 import { api, euro, type MatchesResponse, type Price, type Product } from "../services/api";
 
 // Simple dependency-free line chart. One point per dated price; different sources/regions
@@ -62,7 +63,9 @@ export default function ProductDetail() {
         <div className="mt-4 rounded-xl border border-stone-200 bg-white p-4">
           <div className="text-3xl font-bold">{euro(lp.price)}</div>
           {lp.unit_price != null && <div className="text-sm text-stone-700">{euro(lp.unit_price)} per {lp.unit_price_unit === "piece" ? "piece" : lp.unit_price_unit}</div>}
-          <PriceSource p={lp} />
+          <PriceSource p={product.latest_price!} />
+          <div className="mt-2"><FlagBadges flags={product.flags} /></div>
+          {product.flags && <p className="mt-1 text-xs text-stone-500">{product.flags.status === "not_enough_listings" ? "Not enough comparable listings for a deal check. " : ""}{product.flags.caveat}</p>}
         </div>
       )}
       <h2 className="mt-6 text-lg font-semibold">Same product at other chains</h2>
@@ -76,7 +79,7 @@ export default function ProductDetail() {
               <Link to={`/product/${m.product.id}`} className="flex-1 underline">{m.product.name}</Link>
               <span className="text-stone-500">{m.product.package ?? "size unknown"}</span>
               {m.product.latest_price && <span className="font-medium">{euro(m.product.latest_price.price)}</span>}
-              <MatchBadge level={m.level} confidence={m.confidence} />
+              <MatchBadge level={m.level} confidence={m.confidence} /><FlagBadges flags={m.product.flags} />
             </li>
           ))}
         </ul>

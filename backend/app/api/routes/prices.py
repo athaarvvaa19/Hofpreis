@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.database.models import Chain, DataSource, PriceObservation, Product
 from app.schemas.products import ChainOut, CompareResponse, SourceOut
-from app.services.product_service import NOTE_GROUP, compare_by_chain, compare_by_group, group_info
+from app.services.product_service import NOTE_GROUP, attach_flags, compare_by_chain, compare_by_group, group_info
 
 router = APIRouter(prefix="/api", tags=["prices"])
 
@@ -19,10 +19,12 @@ def compare(q: str = Query(..., min_length=1, max_length=100), db: Session = Dep
     grouped = compare_by_group(db, q)
     if grouped:
         chains, group, anchor_id, similar = grouped
+        attach_flags(db, [c.cheapest for c in chains if c.cheapest] + similar)
         return CompareResponse(query=q, note=COMPARE_NOTE + " " + NOTE_GROUP, chains=chains, mode="group",
                                group=group_info(db, group.id), anchor_product_id=anchor_id, similar=similar,
                                size_unknown_count=sum(len(c.size_unknown) for c in chains))
     chains = compare_by_chain(db, q)
+    attach_flags(db, [c.cheapest for c in chains if c.cheapest])
     return CompareResponse(query=q, note=COMPARE_NOTE, chains=chains, mode="search",
                            size_unknown_count=sum(len(c.size_unknown) for c in chains))
 

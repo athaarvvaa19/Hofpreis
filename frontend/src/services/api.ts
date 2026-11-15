@@ -13,6 +13,11 @@ export interface Price {
   verification_status: string;
 }
 
+export interface Flags {
+  version: string; badges: string[]; status: string; z: number | null; robust_z: number | null; percentile: number | null;
+  baseline_n: number; baseline_median: number | null; unit: string | null; price_date: string | null; current: boolean; caveat: string;
+}
+
 export interface Product {
   id: number;
   name: string;
@@ -28,6 +33,7 @@ export interface Product {
   product_group_id: number | null;
   match_level: string | null;
   match_confidence: number | null;
+  flags: Flags | null;
 }
 
 export interface SearchResponse {

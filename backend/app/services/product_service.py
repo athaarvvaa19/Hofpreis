@@ -16,7 +16,10 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 
 from app.database.models import Chain, PriceObservation, Product, ProductGroup, ProductMatch
-from app.schemas.products import ChainSummary, GroupInfo, MatchOut, PriceOut, ProductOut
+from dataclasses import asdict
+
+from app.schemas.products import ChainSummary, FlagOut, GroupInfo, MatchOut, PriceOut, ProductOut
+from app.services import flags as flagmod
 from app.utils.text import expand_query
 from app.utils.units import PackageSize
 
@@ -196,3 +199,11 @@ def compare_by_group(db: Session, query: str, pool: int = 300) -> tuple[list[Cha
                                           matches=len(items), size_unknown=unknown[:3]))
     summaries.sort(key=lambda s: (s.cheapest_unit_price is None, s.cheapest_unit_price or 0))
     return summaries, db.get(ProductGroup, anchor.product_group_id), anchor.id, similar
+
+
+def attach_flags(db: Session, products: list[ProductOut]) -> None:
+    """Set .flags on each product (deal / anomaly badges, see app/services/flags.py)."""
+    ref = flagmod.reference_date(db); cache: dict = {}
+    for p in products:
+        if p.flags is None:
+            p.flags = FlagOut(**asdict(flagmod.flags_for(db, p.id, p.product_group_id, p.latest_price, ref, cache)))

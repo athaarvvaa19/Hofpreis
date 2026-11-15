@@ -7,7 +7,7 @@ from app.database.connection import get_db
 from app.database.models import Product
 from app.schemas.products import MatchesResponse, PriceOut, ProductOut, SearchResponse
 from app.services.product_service import (NOTE_GROUP, _latest_prices, group_info, product_history, product_matches,
-                                          product_out, search_products)
+                                          product_out, search_products, attach_flags)
 
 router = APIRouter(prefix="/api/products", tags=["products"])
 
@@ -25,7 +25,9 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
                      .where(Product.id == product_id))
     if prod is None:
         raise HTTPException(404, "Product not found")
-    return product_out(prod, _latest_prices(db, [product_id]).get(product_id))
+    out = product_out(prod, _latest_prices(db, [product_id]).get(product_id))
+    attach_flags(db, [out])
+    return out
 
 
 @router.get("/{product_id}/history", response_model=list[PriceOut])
@@ -39,5 +41,6 @@ def matches(product_id: int, db: Session = Depends(get_db)):
     if prod is None:
         raise HTTPException(404, "Product not found")
     found, _ = product_matches(db, product_id)
-    return MatchesResponse(product=product_out(prod, _latest_prices(db, [product_id]).get(product_id)),
-                           group=group_info(db, prod.product_group_id), note=NOTE_GROUP, matches=found)
+    me = product_out(prod, _latest_prices(db, [product_id]).get(product_id))
+    attach_flags(db, [me] + [m.product for m in found])
+    return MatchesResponse(product=me, group=group_info(db, prod.product_group_id), note=NOTE_GROUP, matches=found)

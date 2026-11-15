@@ -19,6 +19,21 @@ class PriceOut(BaseModel):
     verification_status: str
 
 
+class FlagOut(BaseModel):
+    version: str
+    badges: list[str]               # possible_deal / unusually_high / suspect_price / historical
+    status: str                     # ok / no_group / no_unit_price / not_enough_listings / promotion
+    z: float | None
+    robust_z: float | None          # used for the badges
+    percentile: float | None
+    baseline_n: int
+    baseline_median: float | None
+    unit: str | None
+    price_date: date | None
+    current: bool
+    caveat: str
+
+
 class ProductOut(BaseModel):
     id: int
     name: str
@@ -34,6 +49,7 @@ class ProductOut(BaseModel):
     product_group_id: int | None = None
     match_level: str | None = None        # exact / same_product_size_unknown / same_variant_other_size / similar_other_brand
     match_confidence: float | None = None  # model prediction (1.0 only for a shared valid EAN)
+    flags: FlagOut | None = None           # deal / anomaly flags (set on detail, compare and matches responses)
 
 
 class SearchResponse(BaseModel):
