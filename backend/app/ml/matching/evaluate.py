@@ -29,7 +29,7 @@ from app.ml.pairs import COLS, build_pairs, check_no_leakage
 from app.ml.listings import load_all
 
 PAIRS = Path(__file__).resolve().parents[4] / "datasets" / "processed" / "pairs.parquet"
-RESULTS_JSON = Path(__file__).resolve().parents[4] / "documentation" / "matching-results.json"
+RESULTS_JSON = Path(__file__).resolve().parents[4] / "documentation" / "matching-results-seeds.json"
 
 
 def best_threshold(y, s) -> float:
@@ -93,47 +93,95 @@ def recall_at_1(pool: pd.DataFrame, s: np.ndarray) -> float:
     return float(top.label.mean())
 
 
-def run(pairs: pd.DataFrame, seed: int, embeddings: bool = True) -> dict:
-    train, val, test = (pairs[pairs.split == k].reset_index(drop=True) for k in ("train", "val", "test"))
-    L = listing_table(train)
-    tfidf = TfidfScorer(L.name_normalized.tolist())
-    emb = None
-    if embeddings:
-        try:
-            emb = EmbeddingScorer()
-        except Exception as e:  # noqa: BLE001
-            print(f"embeddings unavailable ({type(e).__name__}: {e}); skipping")
-    pool = retrieval_pool(test, tfidf, seed)
+class Fitted:
+    """All five approaches fitted on the TRAIN split; thresholds tuned on VAL. score(df) -> {name: scores}."""
 
-    def scorers(df):
-        t = tfidf.score(df); e = emb.score(df) if emb else None
-        return dict(rules=rules_score(df), fuzzy=fuzzy_score(df), tfidf=t, **({"embedding": e} if emb else {})), t, e
+    def __init__(self, pairs: pd.DataFrame, seed: int, embeddings: bool = True):
+        self.train, self.val = (pairs[pairs.split == k].reset_index(drop=True) for k in ("train", "val"))
+        self.tfidf = TfidfScorer(listing_table(self.train).name_normalized.tolist())
+        self.emb = None
+        if embeddings:
+            try:
+                self.emb = EmbeddingScorer()
+            except Exception as e:  # noqa: BLE001
+                print(f"embeddings unavailable ({type(e).__name__}: {e}); skipping")
+        self.features_train = self._features(self.train)
+        self.clfs = {"classifier_no_price": Classifier(False, seed).fit(self.features_train, self.train.label),
+                     "classifier_with_price": Classifier(True, seed).fit(self.features_train, self.train.label)}
+        sv = self.score(self.val)
+        self.thresholds = {k: best_threshold(self.val.label.to_numpy(), v) for k, v in sv.items()}
 
-    sv, tv, ev = scorers(val); st, tt, et = scorers(test); sp, tp, ep = scorers(pool)
-    fv, ft, fp = (pair_features(df, t, e) for df, t, e in ((val, tv, ev), (test, tt, et), (pool, tp, ep)))
-    ftr_t = tfidf.score(train)  # vectoriser fitted on train names only (no labels used)
-    ftr = pair_features(train, ftr_t, emb.score(train) if emb else None)
-    for name, wp in (("classifier_no_price", False), ("classifier_with_price", True)):
-        clf = Classifier(wp, seed).fit(ftr, train.label)
-        sv[name], st[name], sp[name] = clf.score(fv), clf.score(ft), clf.score(fp)
+    def _features(self, df: pd.DataFrame) -> pd.DataFrame:
+        return pair_features(df, self.tfidf.score(df), self.emb.score(df) if self.emb else None)
+
+    def score(self, df: pd.DataFrame, feats: pd.DataFrame | None = None) -> dict[str, np.ndarray]:
+        feats = self._features(df) if feats is None else feats
+        out = dict(rules=rules_score(df), fuzzy=fuzzy_score(df), tfidf=feats.tfidf_cos.to_numpy())
+        if self.emb:
+            out["embedding"] = feats.emb_cos.to_numpy()
+        for k, c in getattr(self, "clfs", {}).items():
+            out[k] = c.score(feats)
+        return out
+
+
+def error_examples(test: pd.DataFrame, feats: pd.DataFrame, s: np.ndarray, thr: float, k: int = 5) -> dict:
+    """Highest-scored wrong matches and lowest-scored missed matches, with the pair's features."""
+    cols = ["a_chain", "a_name", "a_size_qty", "a_size_unit", "b_chain", "b_name", "b_size_qty", "b_size_unit", "pair_type"]
+    d = test[cols].reset_index(drop=True).assign(score=s, label=test.label.to_numpy())
+    f = feats[["fz_token_set", "tfidf_cos", "emb_cos", "brand_match", "size_ratio", "num_jaccard", "pct_equal", "first_token_eq"]]
+    # one example per distinct name pair (the same names recur across chains)
+    fp = d[(d.label == 0) & (d.score >= thr)].sort_values("score", ascending=False).drop_duplicates(["a_name", "b_name"]).head(k)
+    fn = d[(d.label == 1) & (d.score < thr)].sort_values("score").drop_duplicates(["a_name", "b_name"]).head(k)
+    rec = lambda x: [{**r, **{c: (None if pd.isna(f.loc[i, c]) else round(float(f.loc[i, c]), 3)) for c in f.columns}} for i, r in x.to_dict("index").items()]  # noqa: E731
+    return {"false_matches": rec(fp), "missed_matches": rec(fn)}
+
+
+def run(pairs: pd.DataFrame, seed: int, embeddings: bool = True, with_errors: bool = False) -> dict:
+    fit = Fitted(pairs, seed, embeddings)
+    test = pairs[pairs.split == "test"].reset_index(drop=True)
+    pool = retrieval_pool(test, fit.tfidf, seed)
+    ftest = fit._features(test)
+    st = fit.score(test, ftest); sp = fit.score(pool)
     out = {}
     for name in st:
-        thr = best_threshold(val.label.to_numpy(), sv[name])
-        m = metrics(test, st[name], thr)
+        m = metrics(test, st[name], fit.thresholds[name])
         m["recall_at_1"] = recall_at_1(pool, sp[name])
         out[name] = m
-    out["_n"] = dict(train=len(train), val=len(val), test=len(test), test_pos=int(test.label.sum()),
+    out["_n"] = dict(train=len(fit.train), val=len(fit.val), test=len(test), test_pos=int(test.label.sum()),
                      pool_queries=int(pool.qid.nunique()), pool_rows=len(pool))
+    if with_errors:
+        out["_errors"] = error_examples(test, ftest, st["classifier_no_price"], fit.thresholds["classifier_no_price"])
     return out
+
+
+def run_seeds(seeds: list[int], embeddings: bool = True) -> dict:
+    """Different seed = different EAN split, different negatives, different classifier init."""
+    listings = load_all()
+    per_seed = {}
+    for sd in seeds:
+        pairs = build_pairs(listings, seed=sd)
+        check_no_leakage(pairs)
+        per_seed[sd] = run(pairs, sd, embeddings, with_errors=(sd == seeds[0]))
+        print(f"seed {sd} done", flush=True)
+    names = [k for k in per_seed[seeds[0]] if not k.startswith("_")]
+    keys = ["precision", "recall", "f1", "pr_auc", "recall_at_1", "hard_neg_false_match"]
+    agg = {n: {k: dict(mean=float(np.mean([per_seed[s][n][k] for s in seeds])),
+                       std=float(np.std([per_seed[s][n][k] for s in seeds], ddof=1))) for k in keys} for n in names}
+    return dict(seeds=seeds, aggregate=agg, per_seed={str(s): {k: v for k, v in r.items() if k != "_errors"} for s, r in per_seed.items()},
+                errors_seed=seeds[0], errors=per_seed[seeds[0]].get("_errors"))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-embeddings", action="store_true")
+    ap.add_argument("--seeds", type=int, nargs="*", default=None, help="e.g. --seeds 42 43 44 45 46 (default: single run on the saved pairs file)")
     args = ap.parse_args()
-    pairs = pd.read_parquet(PAIRS)
-    check_no_leakage(pairs)
-    res = run(pairs, seed=42, embeddings=not args.no_embeddings)
-    RESULTS_JSON.parent.mkdir(exist_ok=True)
-    RESULTS_JSON.write_text(json.dumps({"seed": 42, "protocol": "single split, see matching-results.md", "results": res}, indent=1, default=float))
-    print(json.dumps(res, indent=1, default=float))
+    if args.seeds:
+        res = run_seeds(args.seeds, embeddings=not args.no_embeddings)
+        RESULTS_JSON.write_text(json.dumps(res, indent=1, default=float))
+        print(json.dumps(res["aggregate"], indent=1))
+    else:
+        pairs = pd.read_parquet(PAIRS)
+        check_no_leakage(pairs)
+        res = run(pairs, seed=42, embeddings=not args.no_embeddings)
+        print(json.dumps(res, indent=1, default=float))

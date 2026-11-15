@@ -2,7 +2,7 @@
 
 Data © Open Food Facts contributors, licensed ODbL 1.0 (https://world.openfoodfacts.org).
 Keep that attribution wherever these sizes are shown. This module is deliberately polite:
-  * one request at a time, at most ~1.4 requests/second (OFF allows 100 product reads/minute)
+  * one request at a time, about 40 requests/minute; on HTTP 429 it waits (Retry-After, else 60 s) and retries
   * a descriptive User-Agent
   * every response (also "not found") is cached on disk, so a run can be stopped and resumed
     and nothing is ever requested twice.
@@ -25,7 +25,7 @@ from app.utils.units import PackageSize, parse_package_size
 API = "https://world.openfoodfacts.org/api/v2/product/{ean}?fields=quantity,product_quantity,product_quantity_unit"
 USER_AGENT = "HofPreis/0.1 (university student project; price comparison for students in Hof)"
 CACHE = Path(__file__).resolve().parents[3] / "datasets" / "processed" / "off_cache.jsonl"
-MIN_INTERVAL = 0.7  # seconds between requests
+MIN_INTERVAL = 1.5  # seconds between requests (~40/min); OFF answers HTTP 429 when asked faster
 
 
 def size_from_off(product: dict | None) -> PackageSize | None:
@@ -78,10 +78,20 @@ def lookup_many(eans: list[str], cache_path: Path = CACHE, fetcher=fetch, sleep=
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     with cache_path.open("a") as f:
         for n, ean in enumerate(todo, 1):
-            try:
-                rec = fetcher(ean)
-            except Exception as e:  # noqa: BLE001 - network hiccup: skip, retry on the next run
-                print(f"  {ean}: {e}")
+            rec = None
+            for attempt in range(3):
+                try:
+                    rec = fetcher(ean)
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429:
+                        print(f"  {ean}: {e}"); break
+                    wait = int(e.headers.get("Retry-After", 60)) if e.headers else 60
+                    print(f"  rate limited, waiting {wait}s")
+                    sleep(wait)
+                except Exception as e:  # noqa: BLE001 - network hiccup: skip, retry on the next run
+                    print(f"  {ean}: {e}"); break
+            if rec is None:
                 sleep(MIN_INTERVAL * 5)
                 continue
             cache[ean] = rec
@@ -93,13 +103,28 @@ def lookup_many(eans: list[str], cache_path: Path = CACHE, fetcher=fetch, sleep=
 
 
 def candidate_eans() -> list[str]:
-    """Valid EANs of listings that still have no size after label parsing and EAN matching."""
+    """EANs worth looking up, most important first.
+
+    Only listings that (a) have a valid EAN, (b) still have no size after label parsing and EAN
+    matching, and (c) matter: they are in the labelled pair set, or belong to a discounter chain.
+    Pair-set EANs come first, then discounter EANs. Everything else is skipped on purpose.
+    """
+    import pandas as pd
+
     from app.ml.listings import load_all
+    from app.ml.pairs import OUT as PAIRS_FILE
     d = load_all()
     have = d[d.size_qty.notna() & d.ean.notna()]
     ok = have.groupby("ean")[["size_qty", "size_unit"]].nunique().max(axis=1) <= 1
     known = set(ok[ok].index)
-    return sorted(set(d[d.size_qty.isna() & d.ean.notna() & ~d.ean.isin(known)].ean))
+    missing = d[d.size_qty.isna() & d.ean.notna() & ~d.ean.isin(known)]
+    in_pairs: set[str] = set()
+    if PAIRS_FILE.exists():
+        p = pd.read_parquet(PAIRS_FILE, columns=["a_ean", "b_ean"])
+        in_pairs = set(p.a_ean) | set(p.b_ean)
+    first = sorted(set(missing[missing.ean.isin(in_pairs)].ean))
+    second = sorted(set(missing[(missing.chain_type == "discounter") & ~missing.ean.isin(in_pairs)].ean))
+    return first + second
 
 
 if __name__ == "__main__":
@@ -107,7 +132,7 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, default=None, help="max new requests this run")
     args = ap.parse_args()
     eans = candidate_eans()
-    print(f"{len(eans)} candidate EANs; cache has {len(load_cache())}")
+    print(f"{len(eans)} candidate EANs (pair-set first, then discounters); cache has {len(load_cache())}")
     cache = lookup_many(eans, limit=args.limit)
     got = sum(1 for e in eans if e in cache and size_from_off(cache[e].get("product")))
     print(f"cached {sum(e in cache for e in eans)}/{len(eans)}; usable size for {got}")
