@@ -16,5 +16,18 @@ services:
       interval: 5s
       retries: 10
 
+  # Weekly collector (one-shot). Run with:  docker compose --profile collect run --rm collector
+  # Reads datasets/collection/hof_prices.csv (manual shelf prices). Schedule it with cron, see documentation/weekly-collection.md
+  collector:
+    build: ./backend
+    profiles: ["collect"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://hofpreis:hofpreis@db:5432/hofpreis
+    volumes:
+      - ./datasets/collection:/data:ro
+
 volumes:
   hofpreis_pgdata:
