@@ -51,6 +51,9 @@ export default function Basket() {
           {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-red-700">{error}</p>}
           {res && (
             <section className="mt-6 space-y-4">
+              <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="note">
+                <b>Prices come from different dates and regions</b> (open datasets from other parts of Germany, not Hof). The date of every price is shown on its line; totals mix prices of different ages, so compare them with care.
+              </p>
               {res.lines.flatMap((l) => l.warnings.map((w, k) => <p key={`${l.index}-${k}`} className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><b>{l.label}:</b> {w}</p>))}
               {res.cheapest_chain
                 ? <h2 className="text-lg font-semibold">Cheapest complete chain: {res.cheapest_chain}</h2>
@@ -73,7 +76,7 @@ export default function Basket() {
                               <Link to={`/product/${l.product.id}`} className="underline">{l.product.name}</Link>
                               <span className="text-stone-500"> · {l.pack ?? "size unknown"} · {l.quantity} × {euro(l.product.latest_price!.price)} = {euro(l.line_total!)}</span>
                               <span className="ml-1"><MatchBadge level={l.product.match_level} confidence={l.product.match_confidence} /> <FlagBadges flags={l.product.flags} /></span>
-                              <div className="text-xs text-stone-500">{l.product.latest_price!.region ?? "region unknown"} · {l.product.latest_price!.observation_date}{l.status !== "ranked" ? ` · ${STATUS[l.status]}` : ""}</div>
+                              <div className="text-xs text-stone-600"><b>Price from {l.product.latest_price!.observation_date ?? "unknown date"}</b> · {l.product.latest_price!.region ?? "region unknown"}{l.status !== "ranked" ? ` · ${STATUS[l.status]}` : ""}</div>
                             </>
                           ) : <span className="text-red-700">{res.lines[l.line_index].label}: {STATUS.missing}</span>}
                         </li>

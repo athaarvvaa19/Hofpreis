@@ -22,7 +22,7 @@ class PriceOut(BaseModel):
 class FlagOut(BaseModel):
     version: str
     badges: list[str]               # possible_deal / unusually_high / suspect_price / historical
-    status: str                     # ok / no_group / no_unit_price / not_enough_listings / promotion
+    status: str                     # ok / no_group / weak_match_level / no_unit_price / not_enough_listings / promotion
     z: float | None
     robust_z: float | None          # used for the badges
     percentile: float | None

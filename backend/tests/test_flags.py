@@ -76,3 +76,18 @@ def test_no_group_or_no_unit_price():
 def test_months_before_and_reference_setting():
     assert F.months_before(date(2026, 8, 30), 24) == date(2024, 8, 28)
     assert F.months_before(date(2026, 1, 15), 2) == date(2025, 11, 15)
+
+
+def test_weak_match_levels_get_no_deal_badge():
+    base = [9.0, 9.5, 10.0, 10.5, 11.0]
+    rows = [(100 + k, v, "kg", date(2026, 8, 1), False) for k, v in enumerate(base)]
+    for lvl in ("same_product_size_unknown", "similar_other_brand", None):
+        f = F.flags_for(None, 1, 7, price(3.0), REF, cache={(7, REF): rows}, match_level=lvl)
+        assert f.status == "weak_match_level" and f.badges == []
+    f = F.flags_for(None, 1, 7, price(3.0), REF, cache={(7, REF): rows}, match_level="same_variant_other_size")
+    assert f.badges == ["possible_deal"]
+
+
+def test_weak_level_old_price_still_labelled_historical():
+    f = F.flags_for(None, 1, 7, price(3.0, d=date(2026, 1, 1)), REF, cache={}, match_level="similar_other_brand")
+    assert f.badges == ["historical"] and f.status == "weak_match_level"

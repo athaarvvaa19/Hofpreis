@@ -19,47 +19,59 @@
   "candidate_pairs_without_ean_channel": 388536,
   "recall_token_or_category": 0.9616552771450265,
   "recall_token_only": 0.9616552771450265,
-  "recall_category_only": 0.12224753227031131
+  "recall_category_only": 0.12224753227031131,
+  "taxonomy_on_true_pairs": {
+   "pairs": 2634,
+   "compatible": 2206,
+   "unknown_type": 324,
+   "incompatible": 104
+  }
  },
- "edges_before_grouping": 9986,
+ "edges_before_grouping": 8307,
+ "pre_grouping": {
+  "pairs_rejected_by_product_type": 137469
+ },
+ "listings_with_known_type": 28428,
  "rejected_merges": {
-  "ean_conflict": 2036,
-  "variant_conflict": 336,
-  "too_big": 79,
-  "similar_merge": 781
+  "type_conflict": 165,
+  "ean_conflict": 1383,
+  "variant_conflict": 290,
+  "too_big": 11,
+  "similar_merge": 639
  },
  "write": {
-  "groups": 2055,
-  "grouped_listings": 7019,
-  "edges": 6754
+  "groups": 1910,
+  "grouped_listings": 6169,
+  "edges": 5819
  },
  "stats": {
   "group_size_distribution": {
-   "2": 1043,
-   "3": 413,
-   "4": 209,
-   "5": 124,
-   "6": 87,
-   "7": 62,
-   "8": 42,
-   "9": 26,
-   "10+": 49
+   "2": 1040,
+   "3": 357,
+   "4": 191,
+   "5": 115,
+   "6": 73,
+   "7": 50,
+   "8": 29,
+   "9": 17,
+   "10+": 38
   },
   "groups_with_ean_conflict": 0,
   "groups_with_variant_conflict": 4,
+  "groups_with_type_conflict": 89,
   "model_exact_edges_between_two_different_eans": 0,
   "edges_by_level": {
-   "exact": 2638,
-   "same_product_size_unknown": 1645,
-   "similar_other_brand": 1526,
-   "same_variant_other_size": 945
+   "exact": 2636,
+   "similar_other_brand": 1362,
+   "same_product_size_unknown": 1210,
+   "same_variant_other_size": 611
   },
   "edges_by_source": {
-   "model": 4120,
+   "model": 3185,
    "ean": 2634
   },
   "listings": 29484,
-  "listings_in_groups": 7019
+  "listings_in_groups": 6169
  },
- "digest": "b812b1d1beef"
+ "digest": "7047de10221a"
 }

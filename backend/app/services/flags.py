@@ -8,8 +8,10 @@ Context that is respected:
       baseline  = prices within BASELINE_MONTHS (24) of the reference date      -> statistics are computed on these
       older prices are "historical": never a deal badge
   * leaflet promotions (is_promotion) are discounts by definition: excluded from the baseline, shown as "Offer" only
-  * only listings whose match to the group is confident (exact / same product / same variant) enter the baseline,
-    only prices per the SAME unit (kg / l / piece), and only listings with a known size
+  * badges are only given to listings whose own match level is exact or same_variant_other_size, and only such listings
+    enter the baseline (same_product_size_unknown and similar links are too weak); prices per the SAME unit
+    (kg / l / piece) and known sizes only. The deal / high badges are EXPERIMENTAL (the 30-item hand checks in
+    documentation/sprint-3-results.md show the precision)
   * a group needs at least MIN_LISTINGS comparable listings, otherwise nothing is flagged ("not enough comparable listings")
 Flags use the ROBUST score (median / MAD); the plain z-score and the percentile are reported next to it.
 The baseline mixes prices from different dates and regions; every response carries that caveat. Not Hof prices.
@@ -26,14 +28,14 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.database.models import PriceObservation, Product
 
-FLAG_VERSION = "flags-v1"
+FLAG_VERSION = "flags-v2"
 CURRENT_DAYS = 90
 BASELINE_MONTHS = 24
 MIN_LISTINGS = 5
 DEAL_Z = -2.0         # robust z <= -2.0: possible deal
 HIGH_Z = 2.0          # robust z >= +2.0: unusually high
 SUSPECT_Z = 6.0       # |robust z| >= 6 and a >5x ratio to the median: suspect price (often a size/parse problem)
-CORE_LEVELS = ("exact", "same_product_size_unknown", "same_variant_other_size")
+BADGE_LEVELS = ("exact", "same_variant_other_size")
 CAVEAT = ("Baseline = comparable listings of the same product group with prices from the last 24 months, "
           "from different dates and regions (not Hof).")
 
@@ -94,13 +96,14 @@ def decide(st: dict | None, v: float, is_current: bool) -> list[str]:
 def group_baseline(db: Session, group_id: int, ref: date) -> list[tuple[int, float, str, date, bool]]:
     """(product_id, unit_price, unit, observation_date, is_promotion) of the latest price of each confident group member."""
     from app.services.product_service import _latest_prices   # local import: product_service imports this module's schema
-    ids = list(db.scalars(select(Product.id).where(Product.product_group_id == group_id, Product.match_level.in_(CORE_LEVELS))))
+    ids = list(db.scalars(select(Product.id).where(Product.product_group_id == group_id, Product.match_level.in_(BADGE_LEVELS))))
     latest = _latest_prices(db, ids)
     return [(i, p.unit_price, p.unit_price_unit, p.observation_date, p.is_promotion) for i, p in latest.items()
             if p.unit_price is not None and p.unit_price_unit and p.observation_date]
 
 
-def flags_for(db: Session, product_id: int, group_id: int | None, price, ref: date | None, cache: dict | None = None) -> Flags:
+def flags_for(db: Session, product_id: int, group_id: int | None, price, ref: date | None, cache: dict | None = None,
+              match_level: str | None = "exact") -> Flags:
     """price: the PriceObservation shown for the product (its latest)."""
     f = Flags(price_date=price.observation_date if price else None, unit=price.unit_price_unit if price else None)
     if price is None or ref is None or price.observation_date is None:
@@ -114,6 +117,8 @@ def flags_for(db: Session, product_id: int, group_id: int | None, price, ref: da
         f.badges = ["historical"]
     if group_id is None:
         f.status = "no_group"; return f
+    if match_level not in BADGE_LEVELS:                  # same_product_size_unknown / similar: no deal or high badge
+        f.status = "weak_match_level"; return f
     key = (group_id, ref)
     if cache is not None and key in cache:
         rows = cache[key]

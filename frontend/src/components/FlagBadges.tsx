@@ -3,9 +3,9 @@ import type { Flags } from "../services/api";
 // Deal / anomaly badges. They compare a unit price with comparable listings of the same predicted product group
 // (median / MAD, last 24 months) and are never shown for old prices.
 const INFO: Record<string, { label: string; cls: string; tip: string }> = {
-  possible_deal: { label: "Possible deal", cls: "bg-emerald-100 text-emerald-800", tip: "Unusually low price per unit compared with comparable listings." },
-  unusually_high: { label: "Unusually high", cls: "bg-orange-100 text-orange-800", tip: "Unusually high price per unit compared with comparable listings." },
-  suspect_price: { label: "Check price", cls: "bg-red-100 text-red-800", tip: "Far outside the usual range; may be a size or data error." },
+  possible_deal: { label: "Possible deal (experimental)", cls: "bg-emerald-100 text-emerald-800", tip: "EXPERIMENTAL. Unusually low price per unit compared with comparable listings of the same predicted product group (only exact / same-variant matches are used). Not every flag is a real deal." },
+  unusually_high: { label: "Unusually high (experimental)", cls: "bg-orange-100 text-orange-800", tip: "EXPERIMENTAL. Unusually high price per unit compared with comparable listings of the same predicted product group." },
+  suspect_price: { label: "Check price (experimental)", cls: "bg-red-100 text-red-800", tip: "EXPERIMENTAL. Far outside the usual range; may be a size or data error." },
   historical: { label: "Historical price", cls: "bg-stone-200 text-stone-700", tip: "Not a current price (older than 90 days before the newest data), so no deal or high badge is given." },
 };
 

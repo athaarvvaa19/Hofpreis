@@ -214,4 +214,4 @@ def attach_flags(db: Session, products: list[ProductOut]) -> None:
     ref = flagmod.reference_date(db); cache: dict = {}
     for p in products:
         if p.flags is None:
-            p.flags = FlagOut(**asdict(flagmod.flags_for(db, p.id, p.product_group_id, p.latest_price, ref, cache)))
+            p.flags = FlagOut(**asdict(flagmod.flags_for(db, p.id, p.product_group_id, p.latest_price, ref, cache, p.match_level)))

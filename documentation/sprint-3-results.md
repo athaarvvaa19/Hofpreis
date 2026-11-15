@@ -30,25 +30,25 @@ Precision here means "same EAN". For *same variant, other size* and *similar* th
 Levels: **exact** (same valid EAN, confidence 1.0; or equal known sizes and score ≥ `t_hi`), **same_product_size_unknown** (score ≥ `t_hi`, a size is missing; added in Sprint 3), **same_variant_other_size**, **similar_other_brand** (weakest; never used for ranking). Two listings with different valid EANs are never exact.
 
 ### Groups
-- 7,019 of 29,484 listings are in 2,055 groups; 9,986 candidate links reached a level and 6,754 were kept after conflict checks
-- pair links by level: exact 2,638, same_product_size_unknown 1,645, similar_other_brand 1,526, same_variant_other_size 945; by source: model 4,120, ean 2,634
-- group size distribution (listings → groups): 2: 1,043, 3: 413, 4: 209, 5: 124, 6: 87, 7: 62, 8: 42, 9: 26, 10+: 49
+- 6,169 of 29,484 listings are in 1,910 groups; 8,307 candidate links reached a level and 5,819 were kept after conflict checks
+- pair links by level: exact 2,636, similar_other_brand 1,362, same_product_size_unknown 1,210, same_variant_other_size 611; by source: model 3,185, ean 2,634
+- group size distribution (listings → groups): 2: 1,040, 3: 357, 4: 191, 5: 115, 6: 73, 7: 50, 8: 29, 9: 17, 10+: 38
 - **groups with an EAN conflict** (two different valid EANs with the same known size): **0**; model-made "exact" links between two different EANs: **0**
 - groups with a variant conflict (different fat % or non-size numbers such as diaper size): 4 (merged through a same-EAN link, which overrides the variant heuristics)
-- merges rejected: ean_conflict 2,036, variant_conflict 336, too_big 79, similar_merge 781
+- merges rejected: type_conflict 165, ean_conflict 1,383, variant_conflict 290, too_big 11, similar_merge 639
 - a rebuild is repeatable: two runs gave an identical products table (md5 of group, level and confidence for every product).
 
 Listings per level (and how many of them have no size):
 
 | Level | Listings | without size |
 |---|---|---|
-| exact | 2,915 | 258 |
-| same_product_size_unknown | 1,751 | 1,057 |
-| similar_other_brand | 1,525 | 469 |
-| same_variant_other_size | 828 | 0 |
+| exact | 2,911 | 258 |
+| similar_other_brand | 1,431 | 398 |
+| same_product_size_unknown | 1,323 | 817 |
+| same_variant_other_size | 504 | 0 |
 
 ### Size unknown
-**5,921 of 29,484 listings (20.1%) have no known size**; 1,784 of them are in groups. They are shown in compare, matches and basket as “size unknown”, never ranked by unit price and never estimated; a chain whose only listing for a basket line has an unknown size is “incomplete”.
+**5,921 of 29,484 listings (20.1%) have no known size**; 1,473 of them are in groups. They are shown in compare, matches and basket as “size unknown”, never ranked by unit price and never estimated; a chain whose only listing for a basket line has an unknown size is “incomplete”.
 
 | Source | Listings | without size | share |
 |---|---|---|---|
@@ -57,8 +57,28 @@ Listings per level (and how many of them have no size):
 | marktguru-offers | 2,371 | 2,354 | 99.3% |
 | open-prices | 5,359 | 3,363 | 62.8% |
 
+## Group-quality change after the first review (Sprint 3b)
+Because 11 of 14 false alarms in the first hand check came from mixed groups, `build_groups` and the flags were tightened:
+1. **Link constraint.** A model-based link needs a shared product type (`taxonomy.py`: head noun of the name, else the source category; compatible parent/sub types; coarse shop categories only separate food from non-food; unknown type = no link). Same-EAN links are exempt. "Same variant, other size" additionally needs the same first word (brand proxy) or a name token-set ratio ≥ 0.95. Two groups are never merged if their known product types are incompatible.
+2. **Badges only for exact / same-variant matches.** `same_product_size_unknown` and `similar` listings get no deal or high badge (status `weak_match_level`); the baseline only uses exact / same-variant members. Labels in the UI read "Possible deal (experimental)" etc.
+3. The basket page shows a visible "prices from different dates and regions" note and the price date on every line.
+
+| | before (v1) | after |
+|---|---|---|
+| candidate links that reached a level | 9,986 | 8,307 (137,469 candidate pairs rejected by product type) |
+| groups | 2,055 | **1,910** |
+| listings grouped | 7,019 | **6,169** |
+| links by level (exact / size unknown / same variant / similar) | 2,638 / 1,645 / 945 / 1,526 | 2,636 / 1,210 / 611 / 1,362 |
+| groups with an EAN conflict | 0 | 0 |
+| listings with a flag baseline (groups) | 1,413 (217) | 867 (142) |
+| current listings with a baseline | 507 | 389 |
+| deal / high / suspect badges (current) | 36 / 23 / 2 | 25 / 9 / 0 |
+| hand check, catches / false alarms | 16 / 14 | 15 / 15 |
+
+**Cost of the type rule on EAN-true pairs:** of 2,634 true pairs, 2,206 (84%) have compatible types, 324 (12%) have an unknown type on one side and 104 (4%) are incompatible. For listings *without* a barcode (where the model link is the only link), about 16% of true pairs would therefore not be linked by the model; that is the price of fewer mixed groups. 89 groups still contain two members of incompatible types; they were joined by a shared barcode, which overrides the type heuristic (the barcode is the stronger evidence; these point to taxonomy gaps or EAN noise).
+
 ## Discounts and anomalies (3.2)
-Windows relative to the newest observation (**2026-08-30**; `REFERENCE_DATE` setting switches this to today once weekly Hof collection runs): *current* = since 2026-06-01 (90 days), *baseline* = since 2024-08-28 (24 months). Only current prices can get a deal / high badge; older ones are "historical". Leaflet promotions (3,289 price rows) are excluded from the baseline and show only the "Offer" badge. A group needs at least 5 comparable listings (same unit, confident links, known size) or nothing is flagged. Flags use the **robust score (median / MAD)**: deal ≤ −2.0, high ≥ +2.0, suspect ≥ 6 and more than 5× off the median. The plain z-score and percentile are reported next to it. The baseline mixes prices from different dates and regions; the API and UI say so.
+Windows relative to the newest observation (**2026-08-30**; `REFERENCE_DATE` setting switches this to today once weekly Hof collection runs): *current* = since 2026-06-01 (90 days), *baseline* = since 2024-08-28 (24 months). Only current prices can get a deal / high badge; older ones are "historical". Leaflet promotions (3,289 price rows) are excluded from the baseline and show only the "Offer" badge. Only listings whose own match level is exact or same-variant get a badge, and only such listings form the baseline; a group needs at least 5 comparable listings (same unit, known size) or nothing is flagged. Flags use the **robust score (median / MAD)**: deal ≤ −2.0, high ≥ +2.0, suspect ≥ 6 and more than 5× off the median. The plain z-score and percentile are reported next to it. The baseline mixes prices from different dates and regions; the API and UI say so.
 
 Listings by window (latest price per listing):
 
@@ -73,33 +93,43 @@ Groups with at least one listing in each window:
 
 | Source | current | baseline only | older than 24 months |
 |---|---|---|---|
-| bavaria.csv | 0 | 1,805 | 0 |
-| dm-website | 451 | 0 | 0 |
-| marktguru-offers | 660 | 0 | 0 |
-| open-prices | 1,207 | 146 | 47 |
+| bavaria.csv | 0 | 1,706 | 0 |
+| dm-website | 414 | 0 | 0 |
+| marktguru-offers | 509 | 0 | 0 |
+| open-prices | 1,190 | 147 | 47 |
 
-- listings with a unit price in a group (no promotion): 5,002; **1,413 in 217 groups have a large enough baseline**; 3,589 do not
-- current listings with a baseline: 507; badges: possible_deal 36, unusually_high 23, suspect_price 2; 906 more are labelled historical
+- listings with a unit price in a group (no promotion): 4,523; **867 in 142 groups have a large enough baseline**; 2,180 do not
+- current listings with a baseline: 389; badges: possible_deal 25, unusually_high 9; 478 more are labelled historical
 
 ### z-score vs robust score vs Isolation Forest (current listings with a baseline)
 | | flagged |
 |---|---|
-| plain z-score (|z| ≥ 2) | 3 |
-| robust score (used for badges) | 61 |
-| Isolation Forest (5% contamination, same features: log ratio to group median, log median) | 26 |
-| flagged by any method | 75 |
+| plain z-score (|z| ≥ 2) | 0 |
+| robust score (used for badges) | 34 |
+| Isolation Forest (5% contamination, same features: log ratio to group median, log median) | 20 |
+| flagged by any method | 50 |
 
-Agreement: all three 1; z + robust 3; robust + Isolation Forest 12; only z 0; only robust 47; only Isolation Forest 14. The plain z-score rarely fires because a few outliers inflate the standard deviation in small groups. Isolation Forest agrees with the robust score on 12 of its 26 flags.
+Agreement: all three 0; z + robust 0; robust + Isolation Forest 4; only z 0; only robust 30; only Isolation Forest 16. The plain z-score rarely fires because a few outliers inflate the standard deviation in small groups. Isolation Forest agrees with the robust score on 4 of its 20 flags.
 
-### Hand check of 30 flagged listings (random, seed 42; `flags-sample30.csv`)
-Labelled by the assistant by reading each item with its group context: **16 catches, 14 false alarms**. By method: z-score 2/2 catches; robust 15/25; Isolation Forest 1/9. This is 30 items and one rater: it supports "the robust score finds real outliers more often than Isolation Forest here", nothing more precise.
-- True catches (examples): Fanta Exotic 0,33 at PENNY 2.39 €/l vs 3.00 elsewhere; Mikado Milch Schokolade at ALDI 17.20 vs 26.5–29.2 €/kg; Frosta Rotes Curry at Kaufland 5.33 vs 9.3–9.6 €/kg; Haribo Konfekt at Kaufland 4.40 vs 6.80 €/kg; Kerrygold Original irische Butter at EDEKA 15.96 vs 5.6–7.5 €/kg (high).
-- False alarms (examples): NAIF / V.SUN / NIVEA SUN sun-care products (group mixes unrelated sun creams); Rewe Mineralwasser 0.19 €/l (own brand vs branded waters); Barilla Verdure (vegetable mix grouped with pesto); Odol toothpaste grouped with juice; NIVEA Creme 75 ml (a small pack costs more per litre: size effect, not an anomaly).
-- Main cause of false alarms: **11 of 14 come from groups that mix unrelated products** (a matching-quality problem); the rest are brand price levels and size effects.
+### Hand check of 30 flagged listings, before and after the group-quality change
+Both samples were labelled by the assistant by reading each flagged listing with its group context (**not independent**; 30 items each, so the difference between them is not statistically meaningful).
+
+| | v1: first build, flags-v1 | v2: product-type constraint, flags-v2 (fresh draw) |
+|---|---|---|
+| sample | 30 random flagged listings (seed 42) | 30 random flagged listings (seed 43, v1 items excluded) |
+| catches / false alarms | **16 / 14** | **15 / 15** |
+| robust score | 15 of 25 flags real | 12 of 17 |
+| Isolation Forest | 1 of 9 | 3 of 13 |
+| plain z-score | 2 of 2 | 0 of 0 |
+| main cause of false alarms | 11 of 14 from groups mixing unrelated products | 6 of 15 from groups mixing variants or kinds, 8 are marginal differences |
+
+- v1 true catches (examples): Fanta Exotic at PENNY 2.39 €/l vs 3.00; Mikado Milch Schokolade at ALDI 17.20 vs 26.5–29.2 €/kg; Frosta Rotes Curry at Kaufland 5.33 vs 9.3–9.6 €/kg. v1 false alarms (examples): sun-care products grouped together, own-brand vs branded water, Barilla vegetable mix grouped with pesto, Odol toothpaste grouped with juice, NIVEA Creme 75 ml (size effect).
+- v2 true catches (examples): Coca-Cola 0,33 at PENNY 2.39 vs 2.88–3.00 €/l; Haribo Color-Rado at Kaufland 3.76 vs 6.25–7.44 €/kg; Kalinka Kefir at EDEKA 2.78 vs 1.78 €/l (high); Barilla Pesto alla Calabrese at REWE 18.37 vs 9.4–10.5 €/kg (high). v2 false alarms (examples): Garnier sun creams for face and body in one group, Mars Extra gum 0.07 €/piece (no real difference), Teekanne tea flavours, Joghurt Natur 1.98 vs 1.76 €/kg (marginal).
+- **Reading, plainly: the hand-check precision did not improve measurably** (15 of 30 real in v2 versus 16 of 30 in v1). What changed is the mix: the unrelated-product groups of v1 (toothpaste with juice, vegetable mix with pesto) are gone, there are fewer flags overall (badges 34 versus 61), but about half of the remaining flags are still not real deals, mostly variants of one brand in one baseline and marginal differences. The badges therefore stay **experimental**. The robust score's 12 of 17 (v2) versus 15 of 25 (v1) is a hint, not a measured improvement.
 
 ## Basket (3.3)
 Example basket: butter × 2, milch × 3, nudeln × 1.
-- line 1: “butter” × 2 → group (group “Weihenstephan Butter”)
+- line 1: “butter” × 2 → group (group “Weihenstephan Butter 250g”)
 - line 2: “milch” × 3 → group (group “Milch”)
 - line 3: “nudeln” × 1 → group (group “Nudeln”)
 
@@ -119,6 +149,6 @@ Caveat visible in the example: the complete chain's prices are from 2024-12-12 (
 
 ## Known problems / limits
 - Groups made of generic names ("Bio Eier", "Nudeln", "Pizza Margherita") lump different products and sizes together; "same product, size unknown" is a weak claim.
-- Only 1,413 listings have a large enough baseline for deal flags, and the group mix limits their precision (see above).
+- Only 867 listings have a large enough baseline for deal flags, and the group mix limits their precision (see above).
 - The date mix (REWE Dec 2024 vs crowdsourced 2022–2026 vs leaflets) is the biggest limit for any price comparison; nothing here is a Hof price.
 - Everything validated against EANs is only as good as the barcode labels (see the label-noise notes in `matching-results.md`).

@@ -1,5 +1,5 @@
 {
- "flag_version": "flags-v1",
+ "flag_version": "flags-v2",
  "windows": {
   "reference_date": "2026-08-30",
   "current_from": "2026-06-01",
@@ -28,93 +28,94 @@
   },
   "groups_with_a_listing_in_window_by_source": {
    "bavaria.csv": {
-    "baseline_only": 1805,
+    "baseline_only": 1706,
     "current": 0,
     "older_than_24_months": 0
    },
    "dm-website": {
     "baseline_only": 0,
-    "current": 451,
+    "current": 414,
     "older_than_24_months": 0
    },
    "marktguru-offers": {
     "baseline_only": 0,
-    "current": 660,
+    "current": 509,
     "older_than_24_months": 0
    },
    "open-prices": {
-    "baseline_only": 146,
-    "current": 1207,
+    "baseline_only": 147,
+    "current": 1190,
     "older_than_24_months": 47
    }
   },
   "promotions": 3289
  },
  "listings": 29484,
- "listings_with_unit_price_in_group": 5002,
+ "listings_with_unit_price_in_group": 4523,
  "status_counts": {
-  "not_enough_listings": 3589,
-  "ok": 1413
+  "not_enough_listings": 2180,
+  "weak_match_level": 1476,
+  "ok": 867
  },
- "listings_with_baseline": 1413,
- "groups_with_baseline": 217,
+ "listings_with_baseline": 867,
+ "groups_with_baseline": 142,
  "baseline_by_source": {
   "bavaria.csv": {
-   "listings": 715,
+   "listings": 288,
    "current": 0
   },
   "dm-website": {
-   "listings": 73,
-   "current": 73
+   "listings": 22,
+   "current": 22
   },
   "open-prices": {
-   "listings": 625,
-   "current": 434
+   "listings": 557,
+   "current": 367
   }
  },
- "current_with_baseline": 507,
+ "current_with_baseline": 389,
  "badge_counts_current": {
-  "possible_deal": 36,
-  "unusually_high": 23,
-  "suspect_price": 2
+  "possible_deal": 25,
+  "unusually_high": 9
  },
- "historical_with_baseline": 906,
- "flagged_any_method": 75,
+ "historical_with_baseline": 478,
+ "flagged_any_method": 50,
  "flag_counts_by_method": {
-  "z_flag": 3,
-  "robust_flag": 61,
-  "iforest_flag": 26
+  "z_flag": 0,
+  "robust_flag": 34,
+  "iforest_flag": 20
  },
  "agreement": {
-  "all_three": 1,
-  "z_and_robust": 3,
-  "robust_and_iforest": 12,
-  "z_and_iforest": 1,
+  "all_three": 0,
+  "z_and_robust": 0,
+  "robust_and_iforest": 4,
+  "z_and_iforest": 0,
   "only_z": 0,
-  "only_robust": 47,
-  "only_iforest": 14
+  "only_robust": 30,
+  "only_iforest": 16
  },
- "sample_file": "/Users/arya/Downloads/HofPreis/datasets/processed/flags_sample30.csv",
- "hand_check_30": {
+ "flagged_excluded_because_in_v1_sample": 12,
+ "sample_file": "/Users/arya/Downloads/HofPreis/datasets/processed/flags_sample30_v2.csv",
+ "hand_check_30_v2": {
   "by_method": {
    "z_flag": {
-    "flagged_in_sample": 2,
-    "catches": 2,
+    "flagged_in_sample": 0,
+    "catches": 0,
     "false_alarms": 0
    },
    "robust_flag": {
-    "flagged_in_sample": 25,
-    "catches": 15,
-    "false_alarms": 10
+    "flagged_in_sample": 17,
+    "catches": 12,
+    "false_alarms": 5
    },
    "iforest_flag": {
-    "flagged_in_sample": 9,
-    "catches": 1,
-    "false_alarms": 8
+    "flagged_in_sample": 13,
+    "catches": 3,
+    "false_alarms": 10
    }
   },
-  "catches": 16,
-  "false_alarms": 14,
-  "note": "Verdicts assigned by the assistant by reading each flagged item with its group context; not independent. 9 of 14 false alarms come from groups that mix unrelated products."
+  "catches": 15,
+  "false_alarms": 15,
+  "note": "Fresh draw (seed 43, v1 items excluded) on the final group build. Verdicts by the assistant, not independent; 23 of the 30 reuse verdicts given to the same listings on the previous build."
  }
 }

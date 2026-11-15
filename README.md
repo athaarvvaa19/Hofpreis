@@ -107,8 +107,8 @@ Rules applied by the importers: only known retail chains are imported (other ret
 - **Search:** product names and queries are normalised the same way (umlauts folded, so *Kase*, *Käse* and *Kaese* match), English words are expanded to German, and PostgreSQL trigram similarity ranks the results.
 - **Comparison:** chains are ranked only by unit price, and only within one unit (kg, l or piece). Chains whose listings have no package size are shown but not ranked.
 - **Schema:** products are stored per chain as listed; cross-chain matching lives in `product_groups` / `product_matches` (rebuilt by `build_groups`), so a wrong match never changes the raw data.
-- **Matching:** a classifier on name, size and variant features (no price, no EAN) scores candidate pairs; same valid EAN is always `exact`. Cut-offs come from the validation split and are not yet checked on hand labels.
-- **Flags:** deal / anomaly flags compare a unit price with comparable listings of the same group (robust median/MAD); old prices are only "historical".
+- **Matching:** a classifier on name, size and variant features (no price, no EAN) scores candidate pairs; same valid EAN is always `exact`. A model-based link also needs a compatible product type (`ml/matching/taxonomy.py`), and "same variant, other size" needs the same first word. Cut-offs come from the validation split and are not yet checked on hand labels.
+- **Flags (experimental):** deal / anomaly badges compare a unit price with comparable listings of the same group (robust median/MAD) and are only given to exact / same-variant matches; old prices are only "historical". About half of the flags in a 30-item hand check were not real deals (see `documentation/sprint-3-results.md`).
 - **Basket:** nothing is estimated; a chain missing an item (or only having it with an unknown size) is incomplete and not ranked.
 
 See `documentation/sprint-plan.md` for the roadmap.

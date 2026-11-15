@@ -18,7 +18,7 @@ from app.database.connection import SessionLocal, engine
 from app.services import flags as F
 
 DOC = Path(__file__).resolve().parents[3] / "documentation"
-SAMPLE = Path(__file__).resolve().parents[3] / "datasets" / "processed" / "flags_sample30.csv"
+SAMPLE = Path(__file__).resolve().parents[3] / "datasets" / "processed" / "flags_sample30_v2.csv"
 
 
 def latest_rows() -> pd.DataFrame:
@@ -52,7 +52,7 @@ def main() -> dict:
         for r in df[df.gid.notna() & df.unit_price.notna() & ~df.promo].itertuples():
             class P: pass
             p = P(); p.observation_date, p.is_promotion, p.unit_price, p.unit_price_unit = r.d, r.promo, r.unit_price, r.unit
-            f = F.flags_for(db, r.id, int(r.gid), p, ref, cache)
+            f = F.flags_for(db, r.id, int(r.gid), p, ref, cache, r.match_level)
             rows.append(dict(id=r.id, chain=r.chain, name=r.name, group=int(r.gid), src=r.src, d=r.d, unit_price=r.unit_price, unit=r.unit,
                              status=f.status, current=f.current, z=f.z, rz=f.robust_z, pct=f.percentile, n=f.baseline_n,
                              median=f.baseline_median, badges=f.badges))
@@ -87,7 +87,11 @@ def main() -> dict:
                             "only_z": int(((cur.z_flag != "") & (cur.robust_flag == "") & (cur.iforest_flag == "")).sum()),
                             "only_robust": int(((cur.z_flag == "") & (cur.robust_flag != "") & (cur.iforest_flag == "")).sum()),
                             "only_iforest": int(((cur.z_flag == "") & (cur.robust_flag == "") & (cur.iforest_flag != "")).sum())}
-        smp = flagged.sample(min(30, len(flagged)), random_state=42).copy()
+        v1 = DOC / "flags-sample30-v1.csv"
+        used = set(pd.read_csv(v1).id) if v1.exists() else set()           # the v1 sample is excluded: this is a fresh draw
+        pool = flagged[~flagged.id.isin(used)]
+        out["flagged_excluded_because_in_v1_sample"] = int(flagged.id.isin(used).sum())
+        smp = pool.sample(min(30, len(pool)), random_state=43).copy()
         # context for the hand check: the other listings of the group
         ctx = {}
         for g in smp.group.unique():
@@ -100,8 +104,8 @@ def main() -> dict:
     finally:
         db.close()
     old = DOC / "flags-report.json"
-    if old.exists() and "hand_check_30" in json.loads(old.read_text()):   # keep the hand-check verdicts (see documentation/flags-sample30.csv)
-        out["hand_check_30"] = json.loads(old.read_text())["hand_check_30"]
+    if old.exists() and "hand_check_30_v2" in json.loads(old.read_text()):   # keep the hand-check verdicts (documentation/flags-sample30-v2.csv)
+        out["hand_check_30_v2"] = json.loads(old.read_text())["hand_check_30_v2"]
     (DOC / "flags-report.json").write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     return out
 

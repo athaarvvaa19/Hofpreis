@@ -1,0 +1,120 @@
+{
+ "flag_version": "flags-v1",
+ "windows": {
+  "reference_date": "2026-08-30",
+  "current_from": "2026-06-01",
+  "baseline_from": "2024-08-28",
+  "listings_by_source": {
+   "bavaria.csv": {
+    "baseline_only": 19964,
+    "current": 0,
+    "older_than_24_months": 0
+   },
+   "dm-website": {
+    "baseline_only": 0,
+    "current": 1790,
+    "older_than_24_months": 0
+   },
+   "marktguru-offers": {
+    "baseline_only": 0,
+    "current": 2371,
+    "older_than_24_months": 0
+   },
+   "open-prices": {
+    "baseline_only": 242,
+    "current": 5056,
+    "older_than_24_months": 61
+   }
+  },
+  "groups_with_a_listing_in_window_by_source": {
+   "bavaria.csv": {
+    "baseline_only": 1805,
+    "current": 0,
+    "older_than_24_months": 0
+   },
+   "dm-website": {
+    "baseline_only": 0,
+    "current": 451,
+    "older_than_24_months": 0
+   },
+   "marktguru-offers": {
+    "baseline_only": 0,
+    "current": 660,
+    "older_than_24_months": 0
+   },
+   "open-prices": {
+    "baseline_only": 146,
+    "current": 1207,
+    "older_than_24_months": 47
+   }
+  },
+  "promotions": 3289
+ },
+ "listings": 29484,
+ "listings_with_unit_price_in_group": 5002,
+ "status_counts": {
+  "not_enough_listings": 3589,
+  "ok": 1413
+ },
+ "listings_with_baseline": 1413,
+ "groups_with_baseline": 217,
+ "baseline_by_source": {
+  "bavaria.csv": {
+   "listings": 715,
+   "current": 0
+  },
+  "dm-website": {
+   "listings": 73,
+   "current": 73
+  },
+  "open-prices": {
+   "listings": 625,
+   "current": 434
+  }
+ },
+ "current_with_baseline": 507,
+ "badge_counts_current": {
+  "possible_deal": 36,
+  "unusually_high": 23,
+  "suspect_price": 2
+ },
+ "historical_with_baseline": 906,
+ "flagged_any_method": 75,
+ "flag_counts_by_method": {
+  "z_flag": 3,
+  "robust_flag": 61,
+  "iforest_flag": 26
+ },
+ "agreement": {
+  "all_three": 1,
+  "z_and_robust": 3,
+  "robust_and_iforest": 12,
+  "z_and_iforest": 1,
+  "only_z": 0,
+  "only_robust": 47,
+  "only_iforest": 14
+ },
+ "sample_file": "/Users/arya/Downloads/HofPreis/datasets/processed/flags_sample30.csv",
+ "hand_check_30": {
+  "by_method": {
+   "z_flag": {
+    "flagged_in_sample": 2,
+    "catches": 2,
+    "false_alarms": 0
+   },
+   "robust_flag": {
+    "flagged_in_sample": 25,
+    "catches": 15,
+    "false_alarms": 10
+   },
+   "iforest_flag": {
+    "flagged_in_sample": 9,
+    "catches": 1,
+    "false_alarms": 8
+   }
+  },
+  "catches": 16,
+  "false_alarms": 14,
+  "note": "Verdicts assigned by the assistant by reading each flagged item with its group context; not independent. 9 of 14 false alarms come from groups that mix unrelated products."
+ }
+}

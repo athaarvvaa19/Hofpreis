@@ -12,8 +12,12 @@ Levels (cut-offs t_hi and t_lo come from the validation split, see app/ml/models
   similar_other_brand      t_lo <= score < t_hi: comparable product (different brand / variant); weakest level
 Pairs below t_lo are not linked. Two listings with different valid EANs are never "exact".
 
+Link constraint (Sprint 3b): a model-based link needs a shared product type (taxonomy.py: source category, else the head
+noun of the name; compatible parent / sub types, unknown type = no link). Same-EAN links are exempt. "same variant, other
+size" additionally needs the same first word (brand proxy) or a name token-set ratio >= 0.95; otherwise it is only "similar".
+
 Grouping: edges sorted by level and confidence; two components merge only if no pair of members conflicts
-(different valid EANs with the same known size, or different fat % / percentages in the names); groups hold at most
+(incompatible product types, different valid EANs with the same known size, or different fat % / percentages in the names); groups hold at most
 MAX_GROUP listings; "similar" edges can only attach a listing that is not yet in a group.
 """
 from __future__ import annotations
@@ -30,6 +34,7 @@ from sqlalchemy import text
 
 from app.database.connection import SessionLocal, engine, init_db
 from app.ml.matching import blocking, predict
+from app.ml.matching import taxonomy
 from app.ml.matching.features import percents
 from app.utils.text import EN_DE, normalize
 
@@ -45,9 +50,17 @@ def load_products() -> pd.DataFrame:
         from products p join chains c on c.id = p.chain_id left join categories cat on cat.id = p.category_id order by p.id"""), engine)
 
 
-def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict) -> pd.DataFrame:
+def _same_brand_proxy(na: str, nb: str) -> bool:
+    from rapidfuzz import fuzz
+    fa, fb = na.split()[:1], nb.split()[:1]
+    return bool(fa and fa == fb) or fuzz.token_set_ratio(na, nb) >= 95
+
+
+def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict, stats_out: dict | None = None) -> pd.DataFrame:
     """Score candidate pairs and assign levels. Returns edges (i, j, level, confidence, source)."""
     t_hi, t_lo = cut["t_hi"], cut["t_lo"]
+    if "ptype" not in L.columns:
+        L = L.assign(ptype=[taxonomy.product_type(c, n) for c, n in zip(L.category, L.name_normalized)])
     a, b = L.iloc[cands.i.to_numpy()].reset_index(drop=True), L.iloc[cands.j.to_numpy()].reset_index(drop=True)
     same_ean = (a.ean.notna() & (a.ean == b.ean)).to_numpy()
     diff_ean = (a.ean.notna() & b.ean.notna() & (a.ean != b.ean)).to_numpy()
@@ -57,9 +70,13 @@ def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict) -> pd.DataFr
     s = predict.score_pairs(a, b)
     s_cf = predict.score_pairs(a, b, counterfactual_size=True)
     level, conf, src = [], [], []
+    type_bad = 0
     for k in range(len(cands)):
         if same_ean[k]:
             level.append("exact"); conf.append(1.0); src.append("ean"); continue
+        if not taxonomy.compatible(a.ptype[k], b.ptype[k]):      # no shared product type: no model-based link
+            type_bad += 1
+            level.append(None); conf.append(0.0); src.append("model"); continue
         L_, c_ = None, 0.0
         if sk[k] and not same_unit[k]:
             pass                                                       # grams vs millilitres: not the same product
@@ -69,13 +86,15 @@ def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict) -> pd.DataFr
             elif s[k] >= t_hi: L_, c_ = "exact", s[k]
             elif s[k] >= t_lo: L_, c_ = "similar_other_brand", s[k]
         elif sk[k]:                                                    # known, different sizes
-            if s_cf[k] >= t_hi: L_, c_ = "same_variant_other_size", s_cf[k]
+            if s_cf[k] >= t_hi and _same_brand_proxy(a.name_normalized[k], b.name_normalized[k]): L_, c_ = "same_variant_other_size", s_cf[k]
             elif s_cf[k] >= t_lo: L_, c_ = "similar_other_brand", s_cf[k]
         else:                                                          # at least one size unknown
             if s[k] >= t_hi and not diff_ean[k]: L_, c_ = "same_product_size_unknown", s[k]
             elif s[k] >= t_lo: L_, c_ = "similar_other_brand", s[k]
         level.append(L_); conf.append(round(float(c_), 4)); src.append("model")
     e = cands[["i", "j"]].assign(level=level, confidence=conf, source=src)
+    if stats_out is not None:
+        stats_out["pairs_rejected_by_product_type"] = type_bad
     return e[e.level.notna()].reset_index(drop=True)
 
 
@@ -107,10 +126,19 @@ def variant_conflict(L, pcts, x: int, y: int) -> bool:
     return bool(vx and vy and vx != vy)
 
 
+def type_conflict(ptype, A, B) -> bool:
+    """Two groups whose known product types are incompatible are never merged (type sets are tiny, so this is cheap)."""
+    ta = {ptype[i] for i in A if ptype[i] is not None}; tb = {ptype[i] for i in B if ptype[i] is not None}
+    return any(not taxonomy.compatible(x, y) for x in ta for y in tb)
+
+
 def group_edges(L: pd.DataFrame, edges: pd.DataFrame) -> tuple[dict[int, int], pd.DataFrame]:
     """Union-find with conflict checks. Returns (member -> group root, accepted edges)."""
     pcts = [frozenset(percents(n)) for n in L.name]
     L = L.assign(vnum=[variant_numbers(n) for n in L.name])
+    if "ptype" not in L.columns:
+        L = L.assign(ptype=[taxonomy.product_type(c, n) for c, n in zip(L.category, L.name_normalized)])
+    ptype = list(L.ptype)
     parent = list(range(len(L))); members = {i: [i] for i in range(len(L))}
 
     def find(x):
@@ -128,6 +156,7 @@ def group_edges(L: pd.DataFrame, edges: pd.DataFrame) -> tuple[dict[int, int], p
         if len(A) + len(B) > MAX_GROUP: rejected["too_big"] += 1; continue
         if r.level == "similar_other_brand" and len(A) > 1 and len(B) > 1: rejected["similar_merge"] += 1; continue
         if any(ean_conflict(L, x, y) for x in A for y in B): rejected["ean_conflict"] += 1; continue
+        if r.source != "ean" and type_conflict(ptype, A, B): rejected["type_conflict"] += 1; continue   # a shared barcode overrides the type heuristic
         # same valid EAN is certain, so it overrides the variant heuristics; model edges must pass them
         if r.source != "ean" and any(variant_conflict(L, pcts, x, y) for x in A for y in B): rejected["variant_conflict"] += 1; continue
         parent[rb] = ra; members[ra] = A + B; del members[rb]
@@ -181,7 +210,8 @@ def write(L: pd.DataFrame, root: dict, acc: pd.DataFrame, version: str) -> dict:
 def stats(L: pd.DataFrame, root: dict, acc: pd.DataFrame) -> dict:
     sizes = Counter(root.values())
     dist = Counter(min(v, 10) for v in sizes.values())
-    ean_conflicts = variant_conflicts = 0
+    ean_conflicts = variant_conflicts = type_conflicts = 0
+    ptype = [taxonomy.product_type(c, n) for c, n in zip(L.category, L.name_normalized)]
     pcts = [frozenset(percents(n)) for n in L.name]
     L = L.assign(vnum=[variant_numbers(n) for n in L.name])
     by_root = defaultdict(list)
@@ -190,10 +220,11 @@ def stats(L: pd.DataFrame, root: dict, acc: pd.DataFrame) -> dict:
         pairs = [(x, y) for k, x in enumerate(mem) for y in mem[k + 1:]]
         ean_conflicts += any(ean_conflict(L, x, y) for x, y in pairs)
         variant_conflicts += any(variant_conflict(L, pcts, x, y) for x, y in pairs)
+        type_conflicts += any(ptype[x] is not None and ptype[y] is not None and not taxonomy.compatible(ptype[x], ptype[y]) for x, y in pairs)
     exact_bad = int(sum(1 for r in acc.itertuples() if r.level == "exact" and r.source == "model"
                         and isinstance(L.ean[r.i], str) and isinstance(L.ean[r.j], str)))
     return dict(group_size_distribution={("10+" if k == 10 else str(k)): v for k, v in sorted(dist.items())},
-                groups_with_ean_conflict=ean_conflicts, groups_with_variant_conflict=variant_conflicts, model_exact_edges_between_two_different_eans=exact_bad,
+                groups_with_ean_conflict=ean_conflicts, groups_with_variant_conflict=variant_conflicts, groups_with_type_conflict=type_conflicts, model_exact_edges_between_two_different_eans=exact_bad,
                 edges_by_level=acc.level.value_counts().to_dict(), edges_by_source=acc.source.value_counts().to_dict(),
                 listings=len(L), listings_in_groups=len(root))
 
@@ -202,14 +233,20 @@ def main() -> dict:
     init_db()
     bundle = predict.load(); meta = bundle["meta"]
     L = load_products()
+    L = L.assign(ptype=[taxonomy.product_type(c, n) for c, n in zip(L.category, L.name_normalized)])
     cands = blocking.candidates(L, bundle["tfidf"])
-    rec = blocking.blocking_recall(cands, blocking.true_pairs(L))
-    edges = classify_pairs(L, cands, meta["cutoffs"])
+    truth = blocking.true_pairs(L)
+    rec = blocking.blocking_recall(cands, truth)
+    comp = [(L.ptype[i] is not None and L.ptype[j] is not None, taxonomy.compatible(L.ptype[i], L.ptype[j])) for i, j in truth]
+    rec["taxonomy_on_true_pairs"] = dict(pairs=len(comp), compatible=sum(c for _, c in comp), unknown_type=sum(not k for k, _ in comp),
+                                         incompatible=sum(k and not c for k, c in comp))   # cost of the type rule on EAN-true pairs
+    extra: dict = {}
+    edges = classify_pairs(L, cands, meta["cutoffs"], extra)
     root, acc, rejected = group_edges(L, edges)
     st = stats(L, root, acc)
     w = write(L, root, acc, meta["version"])
     digest = hashlib.sha256(json.dumps(sorted(zip(map(int, acc.i), map(int, acc.j), acc.level)), default=str).encode()).hexdigest()[:12]
-    out = dict(model=meta["version"], cutoffs=meta["cutoffs"], blocking=rec, edges_before_grouping=len(edges),
+    out = dict(model=meta["version"], cutoffs=meta["cutoffs"], blocking=rec, edges_before_grouping=len(edges), pre_grouping=extra, listings_with_known_type=int(L.ptype.notna().sum()),
                rejected_merges=rejected, write=w, stats=st, digest=digest)
     REPORT.write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))
