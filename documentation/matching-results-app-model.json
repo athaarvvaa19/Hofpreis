@@ -1,0 +1,635 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "aggregate": {
+  "rules": {
+   "precision": {
+    "mean": 0.7565515207739578,
+    "std": 0.054553508277653054
+   },
+   "recall": {
+    "mean": 0.7824118549745686,
+    "std": 0.04381405079131092
+   },
+   "f1": {
+    "mean": 0.7669227084276586,
+    "std": 0.018157662705263485
+   },
+   "pr_auc": {
+    "mean": 0.8145702151005055,
+    "std": 0.018679791882883615
+   },
+   "recall_at_1": {
+    "mean": 0.8063433668714197,
+    "std": 0.02525450158116741
+   },
+   "hard_neg_false_match": {
+    "mean": 0.1408342506947316,
+    "std": 0.04852585481489176
+   }
+  },
+  "fuzzy": {
+   "precision": {
+    "mean": 0.7645266228083033,
+    "std": 0.05077538808628326
+   },
+   "recall": {
+    "mean": 0.8113316296326222,
+    "std": 0.06376010000847233
+   },
+   "f1": {
+    "mean": 0.784535555987613,
+    "std": 0.02722932468050962
+   },
+   "pr_auc": {
+    "mean": 0.79597815624456,
+    "std": 0.04060151259100112
+   },
+   "recall_at_1": {
+    "mean": 0.9304340979494977,
+    "std": 0.017617068018743385
+   },
+   "hard_neg_false_match": {
+    "mean": 0.14113302139531608,
+    "std": 0.04290935499534401
+   }
+  },
+  "tfidf": {
+   "precision": {
+    "mean": 0.821288887250169,
+    "std": 0.030524930412634762
+   },
+   "recall": {
+    "mean": 0.8117648908712202,
+    "std": 0.041183609845627016
+   },
+   "f1": {
+    "mean": 0.815350426800593,
+    "std": 0.014037821342342733
+   },
+   "pr_auc": {
+    "mean": 0.8967588734924992,
+    "std": 0.009346033745333998
+   },
+   "recall_at_1": {
+    "mean": 0.954515817076242,
+    "std": 0.016207945440085563
+   },
+   "hard_neg_false_match": {
+    "mean": 0.09943498216418195,
+    "std": 0.02316082729289983
+   }
+  },
+  "classifier_no_price": {
+   "precision": {
+    "mean": 0.8251300592876113,
+    "std": 0.02762699873304569
+   },
+   "recall": {
+    "mean": 0.8232284137241503,
+    "std": 0.033630765093658345
+   },
+   "f1": {
+    "mean": 0.8235313968387,
+    "std": 0.01699733655880769
+   },
+   "pr_auc": {
+    "mean": 0.9084322105006782,
+    "std": 0.01676207121451029
+   },
+   "recall_at_1": {
+    "mean": 0.8756685786506955,
+    "std": 0.017824212346242416
+   },
+   "hard_neg_false_match": {
+    "mean": 0.09601267411053857,
+    "std": 0.014589019744990907
+   }
+  },
+  "classifier_with_price": {
+   "precision": {
+    "mean": 0.8637709692245306,
+    "std": 0.0374002684134415
+   },
+   "recall": {
+    "mean": 0.8297017459360843,
+    "std": 0.015304096370449249
+   },
+   "f1": {
+    "mean": 0.8459979252357017,
+    "std": 0.018367814276154477
+   },
+   "pr_auc": {
+    "mean": 0.9207228451744122,
+    "std": 0.023188626368142257
+   },
+   "recall_at_1": {
+    "mean": 0.8799099272680635,
+    "std": 0.026636105947736504
+   },
+   "hard_neg_false_match": {
+    "mean": 0.07327546932301211,
+    "std": 0.023089434205261612
+   }
+  }
+ },
+ "per_seed": {
+  "42": {
+   "rules": {
+    "precision": 0.7615384615384615,
+    "recall": 0.7644787644787645,
+    "f1": 0.7630057803468208,
+    "pr_auc": 0.7980020158719525,
+    "hard_neg_false_match": 0.14639905548996457,
+    "threshold": 0.25,
+    "recall_at_1": 0.8476953907815631
+   },
+   "fuzzy": {
+    "precision": 0.7724770642201835,
+    "recall": 0.8127413127413128,
+    "f1": 0.7920978363123237,
+    "pr_auc": 0.8068639607861919,
+    "hard_neg_false_match": 0.14521841794569068,
+    "threshold": 0.8462,
+    "recall_at_1": 0.9198396793587175
+   },
+   "tfidf": {
+    "precision": 0.8109640831758034,
+    "recall": 0.8281853281853282,
+    "f1": 0.8194842406876791,
+    "pr_auc": 0.8898678816158936,
+    "hard_neg_false_match": 0.1180637544273908,
+    "threshold": 0.6828,
+    "recall_at_1": 0.9438877755511023
+   },
+   "classifier_no_price": {
+    "precision": 0.8586278586278586,
+    "recall": 0.7972972972972973,
+    "f1": 0.8268268268268268,
+    "pr_auc": 0.8930180210023881,
+    "hard_neg_false_match": 0.08028335301062574,
+    "threshold": 0.3993,
+    "recall_at_1": 0.9018036072144289
+   },
+   "classifier_with_price": {
+    "precision": 0.8443579766536965,
+    "recall": 0.8378378378378378,
+    "f1": 0.8410852713178295,
+    "pr_auc": 0.8901092672505655,
+    "hard_neg_false_match": 0.09445100354191263,
+    "threshold": 0.28,
+    "recall_at_1": 0.8897795591182365
+   },
+   "_n": {
+    "train": 8980,
+    "val": 2088,
+    "test": 2363,
+    "test_pos": 518,
+    "pool_queries": 499,
+    "pool_rows": 95744
+   }
+  },
+  "43": {
+   "rules": {
+    "precision": 0.7506775067750677,
+    "recall": 0.8171091445427728,
+    "f1": 0.7824858757062146,
+    "pr_auc": 0.8244460238590816,
+    "hard_neg_false_match": 0.13165680473372782,
+    "threshold": 0.2,
+    "recall_at_1": 0.8103896103896104
+   },
+   "fuzzy": {
+    "precision": 0.6785714285714286,
+    "recall": 0.8967551622418879,
+    "f1": 0.772554002541296,
+    "pr_auc": 0.8507014196736443,
+    "hard_neg_false_match": 0.21301775147928995,
+    "threshold": 0.7451,
+    "recall_at_1": 0.9272727272727272
+   },
+   "tfidf": {
+    "precision": 0.8107344632768362,
+    "recall": 0.8466076696165191,
+    "f1": 0.8282828282828283,
+    "pr_auc": 0.8969606255571949,
+    "hard_neg_false_match": 0.09911242603550297,
+    "threshold": 0.6572,
+    "recall_at_1": 0.961038961038961
+   },
+   "classifier_no_price": {
+    "precision": 0.7988826815642458,
+    "recall": 0.8436578171091446,
+    "f1": 0.8206599713055954,
+    "pr_auc": 0.91641487748776,
+    "hard_neg_false_match": 0.10502958579881656,
+    "threshold": 0.212,
+    "recall_at_1": 0.8623376623376623
+   },
+   "classifier_with_price": {
+    "precision": 0.8411764705882353,
+    "recall": 0.8436578171091446,
+    "f1": 0.8424153166421208,
+    "pr_auc": 0.9317637741770934,
+    "hard_neg_false_match": 0.07840236686390532,
+    "threshold": 0.2295,
+    "recall_at_1": 0.8571428571428571
+   },
+   "_n": {
+    "train": 9809,
+    "val": 1875,
+    "test": 1785,
+    "test_pos": 339,
+    "pool_queries": 385,
+    "pool_rows": 72910
+   }
+  },
+  "44": {
+   "rules": {
+    "precision": 0.6695352839931153,
+    "recall": 0.8276595744680851,
+    "f1": 0.7402473834443387,
+    "pr_auc": 0.7930761913759072,
+    "hard_neg_false_match": 0.220023282887078,
+    "threshold": 0.2,
+    "recall_at_1": 0.7910750507099391
+   },
+   "fuzzy": {
+    "precision": 0.7805383022774327,
+    "recall": 0.8021276595744681,
+    "f1": 0.7911857292759706,
+    "pr_auc": 0.7558578191085489,
+    "hard_neg_false_match": 0.12339930151338765,
+    "threshold": 0.8621,
+    "recall_at_1": 0.949290060851927
+   },
+   "tfidf": {
+    "precision": 0.7826961770623743,
+    "recall": 0.8276595744680851,
+    "f1": 0.8045501551189245,
+    "pr_auc": 0.8894026404799186,
+    "hard_neg_false_match": 0.12572759022118743,
+    "threshold": 0.6828,
+    "recall_at_1": 0.9716024340770791
+   },
+   "classifier_no_price": {
+    "precision": 0.798804780876494,
+    "recall": 0.8531914893617021,
+    "f1": 0.8251028806584362,
+    "pr_auc": 0.8942669868403793,
+    "hard_neg_false_match": 0.1140861466821886,
+    "threshold": 0.2446,
+    "recall_at_1": 0.8600405679513184
+   },
+   "classifier_with_price": {
+    "precision": 0.8521739130434782,
+    "recall": 0.8340425531914893,
+    "f1": 0.843010752688172,
+    "pr_auc": 0.910327878578109,
+    "hard_neg_false_match": 0.07683352735739232,
+    "threshold": 0.338,
+    "recall_at_1": 0.8519269776876268
+   },
+   "_n": {
+    "train": 9168,
+    "val": 1947,
+    "test": 2315,
+    "test_pos": 470,
+    "pool_queries": 493,
+    "pool_rows": 94240
+   }
+  },
+  "45": {
+   "rules": {
+    "precision": 0.7861915367483296,
+    "recall": 0.7844444444444445,
+    "f1": 0.7853170189098999,
+    "pr_auc": 0.837731819145179,
+    "hard_neg_false_match": 0.1124546553808948,
+    "threshold": 0.25,
+    "recall_at_1": 0.79957805907173
+   },
+   "fuzzy": {
+    "precision": 0.8140043763676149,
+    "recall": 0.8266666666666667,
+    "f1": 0.8202866593164277,
+    "pr_auc": 0.8110395082803873,
+    "hard_neg_false_match": 0.10278113663845223,
+    "threshold": 0.8387,
+    "recall_at_1": 0.9472573839662447
+   },
+   "tfidf": {
+    "precision": 0.8398169336384439,
+    "recall": 0.8155555555555556,
+    "f1": 0.8275084554678692,
+    "pr_auc": 0.9124162811946518,
+    "hard_neg_false_match": 0.08464328899637243,
+    "threshold": 0.6798,
+    "recall_at_1": 0.9641350210970464
+   },
+   "classifier_no_price": {
+    "precision": 0.8482142857142857,
+    "recall": 0.8444444444444444,
+    "f1": 0.8463251670378619,
+    "pr_auc": 0.9331712548676304,
+    "hard_neg_false_match": 0.08222490931076179,
+    "threshold": 0.2792,
+    "recall_at_1": 0.8860759493670886
+   },
+   "classifier_with_price": {
+    "precision": 0.9301745635910225,
+    "recall": 0.8288888888888889,
+    "f1": 0.8766157461809636,
+    "pr_auc": 0.9520570655331981,
+    "hard_neg_false_match": 0.03385731559854897,
+    "threshold": 0.3496,
+    "recall_at_1": 0.9177215189873418
+   },
+   "_n": {
+    "train": 9392,
+    "val": 1814,
+    "test": 2224,
+    "test_pos": 450,
+    "pool_queries": 474,
+    "pool_rows": 90772
+   }
+  },
+  "46": {
+   "rules": {
+    "precision": 0.8148148148148148,
+    "recall": 0.7183673469387755,
+    "f1": 0.7635574837310195,
+    "pr_auc": 0.8195950252504073,
+    "hard_neg_false_match": 0.0936374549819928,
+    "threshold": 0.2273,
+    "recall_at_1": 0.7829787234042553
+   },
+   "fuzzy": {
+    "precision": 0.7770419426048565,
+    "recall": 0.7183673469387755,
+    "f1": 0.7465535524920467,
+    "pr_auc": 0.7554280733740281,
+    "hard_neg_false_match": 0.1212484993997599,
+    "threshold": 0.88,
+    "recall_at_1": 0.9085106382978724
+   },
+   "tfidf": {
+    "precision": 0.8622327790973872,
+    "recall": 0.7408163265306122,
+    "f1": 0.7969264544456641,
+    "pr_auc": 0.8951469386148365,
+    "hard_neg_false_match": 0.06962785114045618,
+    "threshold": 0.69,
+    "recall_at_1": 0.9319148936170213
+   },
+   "classifier_no_price": {
+    "precision": 0.8211206896551724,
+    "recall": 0.7775510204081633,
+    "f1": 0.7987421383647799,
+    "pr_auc": 0.9052899123052334,
+    "hard_neg_false_match": 0.09843937575030012,
+    "threshold": 0.2825,
+    "recall_at_1": 0.8680851063829788
+   },
+   "classifier_with_price": {
+    "precision": 0.8509719222462203,
+    "recall": 0.8040816326530612,
+    "f1": 0.8268625393494229,
+    "pr_auc": 0.9193562403330943,
+    "hard_neg_false_match": 0.08283313325330131,
+    "threshold": 0.3002,
+    "recall_at_1": 0.8829787234042553
+   },
+   "_n": {
+    "train": 8813,
+    "val": 2383,
+    "test": 2261,
+    "test_pos": 490,
+    "pool_queries": 470,
+    "pool_rows": 90186
+   }
+  }
+ },
+ "errors_seed": 42,
+ "errors": {
+  "false_matches": [
+   {
+    "a_chain": "ALDI",
+    "a_name": "Zarte Filets vom Hering",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "Netto",
+    "b_name": "Zarte Filets vom Hering",
+    "b_size_qty": NaN,
+    "b_size_unit": NaN,
+    "pair_type": "hard_sim",
+    "score": 0.9977467314966748,
+    "label": 0,
+    "fz_token_set": 1.0,
+    "tfidf_cos": 1.0,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": null,
+    "pct_equal": null,
+    "first_token_eq": 1.0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Zarte Filets vom Hering",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "ALDI",
+    "b_name": "Appel Zarte Filets vom Hering",
+    "b_size_qty": NaN,
+    "b_size_unit": NaN,
+    "pair_type": "hard_sim",
+    "score": 0.9738420147375776,
+    "label": 0,
+    "fz_token_set": 1.0,
+    "tfidf_cos": 0.88,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": null,
+    "pct_equal": null,
+    "first_token_eq": 0.0
+   },
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Erdn\u00fcsse pikant gew\u00fcrzt",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "Lidl",
+    "b_name": "Alesto Erdn\u00fcsse, pikant gew\u00fcrzt",
+    "b_size_qty": NaN,
+    "b_size_unit": NaN,
+    "pair_type": "hard_sim",
+    "score": 0.9674208057709125,
+    "label": 0,
+    "fz_token_set": 1.0,
+    "tfidf_cos": 0.883,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": null,
+    "pct_equal": null,
+    "first_token_eq": 0.0
+   },
+   {
+    "a_chain": "Lidl",
+    "a_name": "Appel Zarte Filets vom Hering",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "ALDI",
+    "b_name": "Appel Zarte Filets vom Hering",
+    "b_size_qty": NaN,
+    "b_size_unit": NaN,
+    "pair_type": "hard_sim",
+    "score": 0.9547393180140722,
+    "label": 0,
+    "fz_token_set": 1.0,
+    "tfidf_cos": 1.0,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": null,
+    "pct_equal": null,
+    "first_token_eq": 1.0
+   },
+   {
+    "a_chain": "HIT",
+    "a_name": "Hengstenberg KNAX Gew\u00fcrzgurken",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "REWE",
+    "b_name": "Hengstenberg Knax Gew\u00fcrzgurken 185g",
+    "b_size_qty": 185.0,
+    "b_size_unit": "g",
+    "pair_type": "hard_sim",
+    "score": 0.9221365827081833,
+    "label": 0,
+    "fz_token_set": 1.0,
+    "tfidf_cos": 0.926,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": 0.0,
+    "pct_equal": null,
+    "first_token_eq": 1.0
+   }
+  ],
+  "missed_matches": [
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Obazda klassisch",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "REWE",
+    "b_name": "Alpenhain Obazda 125g",
+    "b_size_qty": 125.0,
+    "b_size_unit": "g",
+    "pair_type": "positive",
+    "score": 0.0021709432245142694,
+    "label": 1,
+    "fz_token_set": 0.545,
+    "tfidf_cos": 0.573,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": 0.0,
+    "pct_equal": null,
+    "first_token_eq": 0.0
+   },
+   {
+    "a_chain": "Kaufland",
+    "a_name": "Sch\u00e4r PAIN CAMPAGNARD AUX GRAINES - Grandes tranches aux graines",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "REWE",
+    "b_name": "Sch\u00e4r Landbrot Mehrkorn glutenfrei 250g",
+    "b_size_qty": 250.0,
+    "b_size_unit": "g",
+    "pair_type": "positive",
+    "score": 0.0031902870523772366,
+    "label": 1,
+    "fz_token_set": 0.404,
+    "tfidf_cos": 0.078,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": 0.0,
+    "pct_equal": null,
+    "first_token_eq": 1.0
+   },
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Cantine Caviro Tavernello White Wine 1LT",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "REWE",
+    "b_name": "Tavernello Wei\u00dfwein Tafelwein trocken 1l",
+    "b_size_qty": 1000.0,
+    "b_size_unit": "ml",
+    "pair_type": "positive",
+    "score": 0.009541935339552174,
+    "label": 1,
+    "fz_token_set": 0.642,
+    "tfidf_cos": 0.376,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": 1.0,
+    "pct_equal": null,
+    "first_token_eq": 0.0
+   },
+   {
+    "a_chain": "dm",
+    "a_name": "Zewa K\u00fcchenrolle Wisch&Weg eXtra Lang (2x86 Blatt), 2 St",
+    "a_size_qty": 2.0,
+    "a_size_unit": "piece",
+    "b_chain": "REWE",
+    "b_name": "Zewa Wisch & Weg extra lang Original 2x86 Blatt",
+    "b_size_qty": 86.0,
+    "b_size_unit": "piece",
+    "pair_type": "positive",
+    "score": 0.02128240171843419,
+    "label": 1,
+    "fz_token_set": 0.889,
+    "tfidf_cos": 0.771,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": 0.023,
+    "num_jaccard": 1.0,
+    "pct_equal": null,
+    "first_token_eq": 1.0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Klosterfrau Eisen+Fols\u00e4ure+Vitamin C",
+    "a_size_qty": NaN,
+    "a_size_unit": NaN,
+    "b_chain": "REWE",
+    "b_name": "Taxofit Direkt Eisen + Fols\u00e4ure + Vitamin C 30g, 20 Portionen",
+    "b_size_qty": 30.0,
+    "b_size_unit": "g",
+    "pair_type": "positive",
+    "score": 0.02538983480360369,
+    "label": 1,
+    "fz_token_set": 0.8,
+    "tfidf_cos": 0.487,
+    "emb_cos": null,
+    "brand_match": null,
+    "size_ratio": null,
+    "num_jaccard": 0.0,
+    "pct_equal": null,
+    "first_token_eq": 0.0
+   }
+  ]
+ }
+}

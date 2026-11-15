@@ -16,5 +16,5 @@ backend/app/ml/models/*.pkl
 HofPreis-datasets/
 datasets/raw/
 .DS_Store
-*.joblib
+!backend/app/ml/models/matching_clf.joblib
 !datasets/processed/handlabel_template.csv

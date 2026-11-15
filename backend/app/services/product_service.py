@@ -15,8 +15,8 @@ from collections import Counter
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, joinedload
 
-from app.database.models import Chain, PriceObservation, Product
-from app.schemas.products import ChainSummary, PriceOut, ProductOut
+from app.database.models import Chain, PriceObservation, Product, ProductGroup, ProductMatch
+from app.schemas.products import ChainSummary, GroupInfo, MatchOut, PriceOut, ProductOut
 from app.utils.text import expand_query
 from app.utils.units import PackageSize
 
@@ -57,7 +57,10 @@ def product_out(prod: Product, latest: PriceObservation | None, score: float | N
     return ProductOut(id=prod.id, name=prod.name, brand=prod.brand, ean=prod.ean, chain=prod.chain.name,
                       category=prod.category.name if prod.category else None, package=package,
                       image_url=prod.image_url, latest_price=price_out(latest),
-                      score=round(score, 3) if score is not None else None)
+                      score=round(score, 3) if score is not None else None,
+                      package_known=bool(prod.package_quantity and prod.package_unit),
+                      product_group_id=prod.product_group_id, match_level=prod.match_level,
+                      match_confidence=prod.match_confidence)
 
 
 def search_products(db: Session, query: str, chain: str | None = None, limit: int = 40,
@@ -105,16 +108,17 @@ def compare_by_chain(db: Session, query: str, pool: int = 300) -> list[ChainSumm
     for chain, items in by_chain.items():
         with_unit = [i for i in items if i.latest_price.unit_price is not None
                      and i.latest_price.unit_price_unit == dominant]
+        unknown = [i for i in items if not i.package_known][:3]
         if with_unit:
             best = min(with_unit, key=lambda i: i.latest_price.unit_price)
             summaries.append(ChainSummary(chain=chain, cheapest=best, cheapest_unit_price=best.latest_price.unit_price,
-                                          unit=best.latest_price.unit_price_unit, matches=len(items)))
+                                          unit=best.latest_price.unit_price_unit, matches=len(items), size_unknown=unknown))
         else:
             # no package size known: show the most relevant listing, but do not
             # rank the chain, because shelf prices of different sizes are not comparable
             best = items[0]
             summaries.append(ChainSummary(chain=chain, cheapest=best, cheapest_unit_price=None, unit=None,
-                                          matches=len(items)))
+                                          matches=len(items), size_unknown=unknown))
     summaries.sort(key=lambda s: (s.cheapest_unit_price is None, s.cheapest_unit_price or 0))
     return summaries
 
@@ -124,3 +128,71 @@ def product_history(db: Session, product_id: int) -> list[PriceOut]:
                       .where(PriceObservation.product_id == product_id)
                       .order_by(PriceObservation.observation_date)).all()
     return [price_out(r) for r in rows]
+
+
+NOTE_GROUP = ("Listings are grouped by a model prediction (match level and confidence are shown on every result); "
+              "a match is an estimate, not a fact. Only listings with a known size are ranked, by price per kg / l / piece.")
+
+
+def group_info(db: Session, group_id: int | None) -> GroupInfo | None:
+    if group_id is None:
+        return None
+    g = db.get(ProductGroup, group_id)
+    if g is None:
+        return None
+    n = db.scalar(select(func.count()).select_from(Product).where(Product.product_group_id == group_id))
+    return GroupInfo(id=g.id, name=g.name, name_en=g.name_en, members=n or 0)
+
+
+def _products_out(db: Session, ids: list[int]) -> dict[int, ProductOut]:
+    prods = {p.id: p for p in db.scalars(select(Product).options(joinedload(Product.chain), joinedload(Product.category))
+                                          .where(Product.id.in_(ids)))}
+    latest = _latest_prices(db, ids)
+    return {i: product_out(prods[i], latest.get(i)) for i in ids if i in prods}
+
+
+def product_matches(db: Session, product_id: int) -> tuple[list[MatchOut], int | None]:
+    """Direct links of one listing to listings of other chains (rows of product_matches)."""
+    rows = db.scalars(select(ProductMatch).where((ProductMatch.product_a_id == product_id) | (ProductMatch.product_b_id == product_id))).all()
+    others = {(r.product_b_id if r.product_a_id == product_id else r.product_a_id): r for r in rows}
+    outs = _products_out(db, list(others))
+    order = {"exact": 0, "same_product_size_unknown": 1, "same_variant_other_size": 2, "similar_other_brand": 3}
+    res = [MatchOut(product=outs[i], level=r.level, confidence=r.confidence, source=r.source) for i, r in others.items() if i in outs]
+    res.sort(key=lambda m: (order.get(m.level, 9), -m.confidence, m.product.chain))
+    return res, (rows[0].group_id if rows else None)
+
+
+CORE_LEVELS = ('exact', 'same_product_size_unknown', 'same_variant_other_size')
+
+
+def compare_by_group(db: Session, query: str, pool: int = 300) -> tuple[list[ChainSummary], ProductGroup | None, int | None, list[ProductOut]] | None:
+    """Compare inside the predicted product group of the best-matching search result. None if no group applies."""
+    _, _, results = search_products(db, query, limit=pool, grocery_only=True)
+    anchor = next((r for r in results[:10] if r.product_group_id and r.latest_price), None)
+    if anchor is None:
+        return None
+    ids = list(db.scalars(select(Product.id).join(Chain, Chain.id == Product.chain_id)
+                          .where(Product.product_group_id == anchor.product_group_id, Chain.chain_type.in_(GROCERY_TYPES))))
+    allm = [m for m in _products_out(db, ids).values() if m.latest_price]
+    # only confident links are ranked; "similar product" links are listed separately
+    members = [m for m in allm if m.match_level in CORE_LEVELS or m.id == anchor.id]
+    similar = sorted((m for m in allm if m not in members), key=lambda m: -(m.match_confidence or 0))[:8]
+    units = Counter(m.latest_price.unit_price_unit for m in members if m.latest_price.unit_price is not None and m.package_known)
+    dominant = units.most_common(1)[0][0] if units else None
+    by_chain: dict[str, list[ProductOut]] = {}
+    for m in members:
+        by_chain.setdefault(m.chain, []).append(m)
+    summaries = []
+    for chain, items in by_chain.items():
+        ranked = [i for i in items if i.package_known and i.latest_price.unit_price is not None and i.latest_price.unit_price_unit == dominant]
+        unknown = [i for i in items if not i.package_known]
+        if ranked:
+            best = min(ranked, key=lambda i: i.latest_price.unit_price)
+            summaries.append(ChainSummary(chain=chain, cheapest=best, cheapest_unit_price=best.latest_price.unit_price,
+                                          unit=dominant, matches=len(items), size_unknown=unknown[:3]))
+        else:
+            best = unknown[0] if unknown else items[0]
+            summaries.append(ChainSummary(chain=chain, cheapest=best, cheapest_unit_price=None, unit=None,
+                                          matches=len(items), size_unknown=unknown[:3]))
+    summaries.sort(key=lambda s: (s.cheapest_unit_price is None, s.cheapest_unit_price or 0))
+    return summaries, db.get(ProductGroup, anchor.product_group_id), anchor.id, similar

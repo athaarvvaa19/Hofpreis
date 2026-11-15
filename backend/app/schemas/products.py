@@ -30,6 +30,10 @@ class ProductOut(BaseModel):
     image_url: str | None
     latest_price: PriceOut | None
     score: float | None = None  # search relevance
+    package_known: bool = False  # False = "size unknown": shown, never ranked by unit price, never estimated
+    product_group_id: int | None = None
+    match_level: str | None = None        # exact / same_product_size_unknown / same_variant_other_size / similar_other_brand
+    match_confidence: float | None = None  # model prediction (1.0 only for a shared valid EAN)
 
 
 class SearchResponse(BaseModel):
@@ -45,12 +49,39 @@ class ChainSummary(BaseModel):
     cheapest_unit_price: float | None
     unit: str | None
     matches: int
+    size_unknown: list[ProductOut] = []   # listings without a known size: shown, not ranked
+
+
+class GroupInfo(BaseModel):
+    id: int
+    name: str
+    name_en: str | None
+    members: int
 
 
 class CompareResponse(BaseModel):
     query: str
     note: str
     chains: list[ChainSummary]
+    mode: str = "search"                  # "group" = compared inside a predicted product group, "search" = text search fallback
+    group: GroupInfo | None = None
+    anchor_product_id: int | None = None
+    size_unknown_count: int = 0
+    similar: list[ProductOut] = []        # weaker "similar product" links: shown, never ranked
+
+
+class MatchOut(BaseModel):
+    product: ProductOut
+    level: str
+    confidence: float
+    source: str                           # "ean" or "model"
+
+
+class MatchesResponse(BaseModel):
+    product: ProductOut
+    group: GroupInfo | None
+    note: str
+    matches: list[MatchOut]
 
 
 class ChainOut(BaseModel):

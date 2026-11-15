@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import PriceSource from "../components/PriceSource";
-import { api, euro, type Price, type Product } from "../services/api";
+import MatchBadge from "../components/MatchBadge";
+import { api, euro, type MatchesResponse, type Price, type Product } from "../services/api";
 
 // Simple dependency-free line chart. One point per dated price; different sources/regions
 // are drawn as separate markers so mixed series are not silently joined into one trend.
@@ -35,6 +36,7 @@ export default function ProductDetail() {
   const { id } = useParams();
   const [product, setProduct] = useState<Product | null>(null);
   const [history, setHistory] = useState<Price[] | null>(null);
+  const [matches, setMatches] = useState<MatchesResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export default function ProductDetail() {
     Promise.all([api.product(n), api.history(n)])
       .then(([p, h]) => { setProduct(p); setHistory([...h].sort((a, b) => (a.observation_date ?? "").localeCompare(b.observation_date ?? ""))); })
       .catch((e) => setError(String(e.message ?? e)));
+    api.matches(n).then(setMatches).catch(() => setMatches(null));
   }, [id]);
 
   if (error) return <div className="mx-auto max-w-3xl px-4 py-8 text-red-700">Could not load product: {error}</div>;
@@ -61,6 +64,22 @@ export default function ProductDetail() {
           {lp.unit_price != null && <div className="text-sm text-stone-700">{euro(lp.unit_price)} per {lp.unit_price_unit === "piece" ? "piece" : lp.unit_price_unit}</div>}
           <PriceSource p={lp} />
         </div>
+      )}
+      <h2 className="mt-6 text-lg font-semibold">Same product at other chains</h2>
+      <p className="text-xs text-stone-500">{matches?.note ?? "Matches are model predictions, not facts."} Prices come from different dates and regions, not Hof.</p>
+      {matches && matches.matches.length === 0 && <p className="mt-1 text-sm text-stone-600">No match found for this listing.</p>}
+      {matches && matches.matches.length > 0 && (
+        <ul className="mt-2 divide-y divide-stone-100 rounded-xl bg-white ring-1 ring-stone-200">
+          {matches.matches.map((m) => (
+            <li key={m.product.id} className="flex flex-wrap items-center gap-2 p-3 text-sm">
+              <span className="w-24 font-medium">{m.product.chain}</span>
+              <Link to={`/product/${m.product.id}`} className="flex-1 underline">{m.product.name}</Link>
+              <span className="text-stone-500">{m.product.package ?? "size unknown"}</span>
+              {m.product.latest_price && <span className="font-medium">{euro(m.product.latest_price.price)}</span>}
+              <MatchBadge level={m.level} confidence={m.confidence} />
+            </li>
+          ))}
+        </ul>
       )}
       <h2 className="mt-6 text-lg font-semibold">Price history</h2>
       {history.length <= 1 && <p className="mt-1 text-sm text-stone-600">Only one price recorded: there is no history to chart yet.</p>}

@@ -17,13 +17,32 @@ from app.ml.labelling.export_template import KEY, OUT
 from app.ml.matching.evaluate import PAIRS, Fitted, metrics
 
 
+def training_overlap(d: pd.DataFrame, pairs: pd.DataFrame) -> np.ndarray:
+    """True for hand-labelled pairs in which a listing is in the CURRENT training split (same chain+name, or same EAN).
+
+    The hand-label sample was drawn before the pair set was rebuilt (chains whitelist), so listing ids in the key are
+    stale; listings are matched by (chain, normalised name) and by EAN instead. Such pairs must not be used to evaluate.
+    """
+    tr = pairs[pairs.split == "train"]
+    names = set(zip(tr.a_chain, tr.a_name_normalized)) | set(zip(tr.b_chain, tr.b_name_normalized))
+    eans = set(tr.a_ean) | set(tr.b_ean)
+    def hit(side):
+        return np.array([(c, n) in names or (isinstance(e, str) and e in eans)
+                         for c, n, e in zip(d[f"{side}_chain"], d[f"{side}_name_normalized"], d[f"{side}_ean"])])
+    return hit("a") | hit("b")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--no-embeddings", action="store_true")
     args = ap.parse_args()
     key = pd.read_parquet(KEY).set_index("pair_id")
     final = pd.read_csv(OUT / "handlabel_final.csv", dtype=str).set_index("pair_id").label.astype(int)
     d = key.loc[final.index].assign(label=final, pair_type="hand").reset_index()
-    fit = Fitted(pd.read_parquet(PAIRS), 42, embeddings=not args.no_embeddings)
+    pairs = pd.read_parquet(PAIRS)
+    leak = training_overlap(d, pairs)
+    print(f"hand-labelled pairs with a listing in the current training split: {int(leak.sum())} of {len(d)} -> excluded from evaluation")
+    d = d[~leak].reset_index(drop=True)
+    fit = Fitted(pairs, 42, embeddings=not args.no_embeddings)
     s = fit.score(d)
     subsets = {"all": np.ones(len(d), bool),
                "no-barcode pairs": (d.a_ean.isna() | d.b_ean.isna()).to_numpy(),

@@ -24,6 +24,10 @@ export interface Product {
   image_url: string | null;
   latest_price: Price | null;
   score: number | null;
+  package_known: boolean;
+  product_group_id: number | null;
+  match_level: string | null;
+  match_confidence: number | null;
 }
 
 export interface SearchResponse {
@@ -39,13 +43,24 @@ export interface ChainSummary {
   cheapest_unit_price: number | null;
   unit: string | null;
   matches: number;
+  size_unknown: Product[];
 }
+
+export interface GroupInfo { id: number; name: string; name_en: string | null; members: number }
 
 export interface CompareResponse {
   query: string;
   note: string;
   chains: ChainSummary[];
+  mode: "group" | "search";
+  group: GroupInfo | null;
+  anchor_product_id: number | null;
+  size_unknown_count: number;
+  similar: Product[];
 }
+
+export interface Match { product: Product; level: string; confidence: number; source: string }
+export interface MatchesResponse { product: Product; group: GroupInfo | null; note: string; matches: Match[] }
 
 export interface Source {
   name: string;
@@ -77,6 +92,7 @@ export const api = {
     get<SearchResponse>(`/api/products/search?q=${encodeURIComponent(q)}&limit=60${chain ? `&chain=${encodeURIComponent(chain)}` : ""}`),
   compare: (q: string) => get<CompareResponse>(`/api/prices/compare?q=${encodeURIComponent(q)}`),
   product: (id: number) => get<Product>(`/api/products/${id}`),
+  matches: (id: number) => get<MatchesResponse>(`/api/products/${id}/matches`),
   history: (id: number) => get<Price[]>(`/api/products/${id}/history`),
   sources: () => get<Source[]>("/api/sources"),
   stats: () => get<Stats>("/api/stats"),

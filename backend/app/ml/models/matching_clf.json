@@ -1,0 +1,47 @@
+{
+ "version": "clf-nopr-20261115-s42",
+ "trained": "2026-11-15",
+ "seed": 42,
+ "features": [
+  "fz_ratio",
+  "fz_token_set",
+  "fz_token_sort",
+  "fz_partial",
+  "tfidf_cos",
+  "jaccard",
+  "first_token_eq",
+  "len_ratio",
+  "size_both",
+  "size_same_unit",
+  "size_ratio",
+  "num_jaccard",
+  "pct_both",
+  "pct_equal",
+  "cat_match"
+ ],
+ "train_pairs": 8980,
+ "val_pairs": 2088,
+ "test_pairs": 2363,
+ "test_metrics_at_f1_threshold": {
+  "precision": 0.8586278586278586,
+  "recall": 0.7972972972972973,
+  "f1": 0.8268268268268268,
+  "pr_auc": 0.8930180210023881,
+  "hard_neg_false_match": 0.08028335301062574,
+  "threshold": 0.3993
+ },
+ "cutoffs": {
+  "t_hi": 0.5124,
+  "t_lo": 0.3993,
+  "precision_target": 0.95,
+  "n_val_pairs": 2088,
+  "n_val_equal_size": 97,
+  "precision_at_hi_equal_size": 1.0,
+  "n_at_hi_equal_size": 44,
+  "precision_at_lo_all": 0.8955613577023499,
+  "n_at_lo_all": 383,
+  "precision_in_similar_band": 0.5789473684210527,
+  "n_in_similar_band": 38
+ },
+ "note": "Tuned on the validation split only; not yet checked on hand labels. A match is a model prediction, never a fact."
+}

@@ -5,8 +5,9 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.database.connection import get_db
 from app.database.models import Product
-from app.schemas.products import PriceOut, ProductOut, SearchResponse
-from app.services.product_service import _latest_prices, product_history, product_out, search_products
+from app.schemas.products import MatchesResponse, PriceOut, ProductOut, SearchResponse
+from app.services.product_service import (NOTE_GROUP, _latest_prices, group_info, product_history, product_matches,
+                                          product_out, search_products)
 
 router = APIRouter(prefix="/api/products", tags=["products"])
 
@@ -30,3 +31,13 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
 @router.get("/{product_id}/history", response_model=list[PriceOut])
 def history(product_id: int, db: Session = Depends(get_db)):
     return product_history(db, product_id)
+
+
+@router.get("/{product_id}/matches", response_model=MatchesResponse)
+def matches(product_id: int, db: Session = Depends(get_db)):
+    prod = db.scalar(select(Product).options(joinedload(Product.chain), joinedload(Product.category)).where(Product.id == product_id))
+    if prod is None:
+        raise HTTPException(404, "Product not found")
+    found, _ = product_matches(db, product_id)
+    return MatchesResponse(product=product_out(prod, _latest_prices(db, [product_id]).get(product_id)),
+                           group=group_info(db, prod.product_group_id), note=NOTE_GROUP, matches=found)

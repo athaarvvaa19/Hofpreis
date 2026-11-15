@@ -60,7 +60,7 @@ class ProductGroup(Base):
     """A set of chain listings judged to be the same or comparable product.
 
     Filled by the product-matching module (Sprint 2-3). match_level follows the
-    spec: exact / same_variant_other_size / similar_other_brand / same_category.
+    spec: exact / same_variant_other_size / similar_other_brand (+ same_product_size_unknown, added in Sprint 3).
     """
     __tablename__ = "product_groups"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -98,6 +98,25 @@ class Product(Base):
 
     __table_args__ = (UniqueConstraint("chain_id", "name_normalized", "ean", name="uq_product_listing",
                                        postgresql_nulls_not_distinct=True),)
+
+
+class ProductMatch(Base):
+    """A predicted link between two listings of different chains (written only by build_groups; rebuilt on every run).
+
+    level: exact / same_product_size_unknown / same_variant_other_size / similar_other_brand.
+    source: "ean" (same valid EAN, confidence 1.0) or "model" (classifier score). A prediction, never a fact.
+    """
+    __tablename__ = "product_matches"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    product_a_id: Mapped[int] = mapped_column(ForeignKey("products.id"), index=True)
+    product_b_id: Mapped[int] = mapped_column(ForeignKey("products.id"), index=True)
+    group_id: Mapped[int] = mapped_column(ForeignKey("product_groups.id"), index=True)
+    level: Mapped[str] = mapped_column(String(40))
+    confidence: Mapped[float] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(10))
+    model_version: Mapped[str | None] = mapped_column(String(60))
+
+    __table_args__ = (UniqueConstraint("product_a_id", "product_b_id", name="uq_product_match"),)
 
 
 class DataSource(Base):

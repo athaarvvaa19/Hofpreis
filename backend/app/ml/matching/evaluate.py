@@ -174,11 +174,12 @@ def run_seeds(seeds: list[int], embeddings: bool = True) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-embeddings", action="store_true")
+    ap.add_argument("--out", default=str(RESULTS_JSON), help="where --seeds writes its JSON")
     ap.add_argument("--seeds", type=int, nargs="*", default=None, help="e.g. --seeds 42 43 44 45 46 (default: single run on the saved pairs file)")
     args = ap.parse_args()
     if args.seeds:
         res = run_seeds(args.seeds, embeddings=not args.no_embeddings)
-        RESULTS_JSON.write_text(json.dumps(res, indent=1, default=float))
+        Path(args.out).write_text(json.dumps(res, indent=1, default=float))
         print(json.dumps(res["aggregate"], indent=1))
     else:
         pairs = pd.read_parquet(PAIRS)

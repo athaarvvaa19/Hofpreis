@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Search, Info, LayoutGrid, List } from "lucide-react";
 import { api, euro, unitLabel, type CompareResponse, type SearchResponse, type Stats } from "../services/api";
 import PriceSource from "../components/PriceSource";
+import MatchBadge from "../components/MatchBadge";
 
 const SUGGESTIONS = ["Tomatoes", "Milch", "Basmati rice", "Eggs", "Butter", "Bananas", "Käse", "Bread"];
 
@@ -108,10 +109,40 @@ export default function Home() {
                       {euro(c.cheapest_unit_price!)}<span className="text-base font-normal text-stone-500"> / {unitLabel(c.unit)}</span>
                     </div>
                     <div className="mt-1 text-sm text-stone-700"><Link to={`/product/${c.cheapest.id}`} className="underline">{c.cheapest.name}</Link> · {euro(c.cheapest.latest_price.price)}</div>
+                    <div className="mt-1"><MatchBadge level={c.cheapest.match_level} confidence={c.cheapest.match_confidence} /></div>
                     <div className="mt-2"><PriceSource p={c.cheapest.latest_price} /></div>
                     <div className="mt-1 text-xs text-stone-400">{c.matches} matching listings</div>
                   </div>
                 ))}
+              </div>
+            )}
+            {compare.mode === "group" && compare.group && (
+              <p className="mt-3 text-sm text-stone-600">
+                Compared within a predicted product group: “{compare.group.name}” ({compare.group.members} listings).
+                Matches are model predictions, not facts.
+              </p>
+            )}
+            {compare.chains.some((c) => c.size_unknown.length > 0) && (
+              <div className="mt-3 rounded-lg bg-stone-100 p-3 text-sm text-stone-700">
+                <div className="font-medium">Size unknown (shown, not ranked, no price per kg/l estimated)</div>
+                <ul className="mt-1 list-disc pl-5">
+                  {compare.chains.flatMap((c) => c.size_unknown.map((p) => (
+                    <li key={p.id}>{c.chain}: <Link to={`/product/${p.id}`} className="underline">{p.name}</Link>
+                      {p.latest_price ? ` · ${euro(p.latest_price.price)}` : ""} <MatchBadge level={p.match_level} confidence={p.match_confidence} />
+                    </li>
+                  )))}
+                </ul>
+              </div>
+            )}
+            {compare.similar.length > 0 && (
+              <div className="mt-3 rounded-lg bg-stone-50 p-3 text-sm text-stone-700 ring-1 ring-stone-200">
+                <div className="font-medium">Similar products (weaker match, not ranked)</div>
+                <ul className="mt-1 list-disc pl-5">
+                  {compare.similar.map((p) => (
+                    <li key={p.id}>{p.chain}: <Link to={`/product/${p.id}`} className="underline">{p.name}</Link>
+                      {p.latest_price ? ` · ${euro(p.latest_price.price)}` : ""} <MatchBadge level={p.match_level} confidence={p.match_confidence} /></li>
+                  ))}
+                </ul>
               </div>
             )}
             {unranked.length > 0 && (
