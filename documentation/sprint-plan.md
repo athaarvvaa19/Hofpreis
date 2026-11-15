@@ -20,3 +20,8 @@ Course timeline (two-week sprints, reviews on Mondays):
 
 ## Stretch goals (after Sprint 4)
 User accounts, saved shopping lists, price alerts, admin dashboard, multi-store route optimisation.
+
+## Status (updated 15 Nov 2026)
+- **Sprint 1: done.** **Sprint 2: done** except the 200 hand labels (template ready, to be labelled by the team), the Open Food Facts lookup (running, resumable) and the Hof price source (manual weekly CSV collection by the team, `documentation/weekly-collection.md`).
+- **Sprint 3: implemented** (matching in the app with levels, discount/anomaly flags, basket totals), see `documentation/sprint-3-results.md`. Open: cut-offs and group quality are not yet checked on hand labels; a first Hof price collection run is still to do.
+- **Sprint 4 (not started):** evaluation vs baselines on hand labels, error analysis, LLM shopping assistant, deployment. Forecasting stays out of scope unless weekly collection builds enough history.

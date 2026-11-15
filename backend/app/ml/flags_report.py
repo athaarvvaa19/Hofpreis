@@ -99,6 +99,9 @@ def main() -> dict:
         out["sample_file"] = str(SAMPLE)
     finally:
         db.close()
+    old = DOC / "flags-report.json"
+    if old.exists() and "hand_check_30" in json.loads(old.read_text()):   # keep the hand-check verdicts (see documentation/flags-sample30.csv)
+        out["hand_check_30"] = json.loads(old.read_text())["hand_check_30"]
     (DOC / "flags-report.json").write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
     return out
 
