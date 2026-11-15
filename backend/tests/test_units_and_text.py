@@ -60,3 +60,38 @@ def test_clean_ean():
     assert clean_ean("27230923") == "27230923"
     assert clean_ean("9742600228820150001331") is None   # wrong length
     assert clean_ean("4061458016989") is None            # wrong check digit
+
+
+# --- Sprint 2: failures found in real data (see app/ml/size_eval.py) -----------------
+@pytest.mark.parametrize("name,qty,unit", [
+    ("Pampers premium protection Windeln Gr. 3 Midi (6-10 kg) Monatsbox, 204 St", 204, "piece"),  # kg range is the baby's weight
+    ("Pampers Windeln Gr. 0 Micro (<3 kg), 30 St", 30, "piece"),
+    ("Pampers Windeln Gr. 7 (15+ kg) Monatsbox, 128 St", 128, "piece"),
+    ("Freche Freunde Pancakes (4x2 Stück) ab 3 Jahren, 240 g", 240, "g"),            # trailing total wins
+    ("Made Good Granola Bites (5 Stück), 120 g", 120, "g"),
+    ("NIVEA Deo Roll-on (6x50 ml), 300 ml", 300, "ml"),
+    ("ALDI FAIR Rohrzucker 1.49€ 500-g-Packung 1kg 2.98€", 500, "g"),               # hyphenated size, not the 1 kg price reference
+    ("Rewe Pesto 1.89€ 1kg 7.40€", None, None),                                      # only a unit price: no package size
+    ("Kinder Cards 128g, 5 Stück", 128, "g"),                                         # trailing piece count must not win over a weight
+    ("Biscoteria Haselnussschnitte 8er-Pack", 8, "piece"),
+])
+def test_real_data_failures(name, qty, unit):
+    s = parse_package_size(name)
+    if qty is None:
+        assert s is None
+    else:
+        assert (s.quantity, s.base_unit) == (qty, unit)
+
+
+@pytest.mark.parametrize("name", [
+    "Milsani Schlagsahne, 30 % Fett", "Milchquark 0,2 % Fett", "Bären Marke Milch 1,5 %",   # fat percentages
+    "1x Aldi 04.26 Kidneybohnen", "Colorwaschmittel, 25 Wl", "Hansaplast 5mx2,5cm", "Kathi Weizenmehl Typ 405",
+])
+def test_not_a_size(name):
+    assert parse_package_size(name) is None
+
+
+@pytest.mark.parametrize("name,qty,unit", [("Cola 6 x 1,5 l", 9000, "ml"), ("Wasser 0,33l", 330, "ml"), ("Reis 2x125g", 250, "g")])
+def test_multipack_and_decimal_forms(name, qty, unit):
+    s = parse_package_size(name)
+    assert (s.quantity, s.base_unit) == (qty, unit)

@@ -74,6 +74,7 @@ def run(repo_dir: str) -> dict:
                 ean=_ean(r.ean_barcode), category_id=cat.id if cat else None,
                 package_quantity=size.quantity if size else None, package_unit=size.base_unit if size else None,
                 package_approximate=size.approximate if size else False,
+                size_source="label" if size else None,
             ), prods)
             up = unit_price(float(r.price_eur), size)
             scope, region = SCOPE.get(r.source, ("unknown", None))

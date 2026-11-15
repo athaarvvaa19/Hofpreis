@@ -1,0 +1,211 @@
+sid,sub_source,name,true_qty,true_unit
+0,dm-website,"Brooklyn Soap Company Duschgel Blue Amber & Cedar 2in1, 300 ml",300.0,ml
+1,dm-website,"head&shoulders Shampoo Anti-Schuppen ProExpert 7 Anti-Haarverlust, 250 ml",250.0,ml
+2,dm-website,"NIVEA Duschgel Dark Chocolate Cookie, 250 ml",250.0,ml
+3,dm-website,"ECOVER Spülmaschinen-Tabs All-in-One Zero, 24 St",24.0,piece
+4,dm-website,"babylove Frucht-Getreide-Riegel Apfel-Aroniabeere ab 1 Jahr, 25 g",25.0,g
+5,dm-website,"Lenor Colorwaschmittel flüssig Amethyst Blütentraum, 25 Wl",,
+6,dm-website,"Jean&Len Duschgel Zitronengras Minze, 250 ml",250.0,ml
+7,dm-website,"dmBio Kaffee Klassik, gemahlen, 500 g",500.0,g
+8,dm-website,"Zewa Toilettenpapier Smart 3-lagig (8x300 Blatt), 8 St",8.0,piece
+9,dm-website,"BALI HOME Flüssigseife Rosemary Patchouli, 250 ml",250.0,ml
+10,dm-website,"8x4 women Deo Bodyspray Cherry Crush, 150 ml",150.0,ml
+11,dm-website,"L'ORÉAL PARiS ELVITAL Shampoo Bond Repair Anti-Haarschäden, 200 ml",200.0,ml
+12,dm-website,"Angelique's Finest Kaffee, Espresso ganze Bohne, 500 g",500.0,g
+13,dm-website,"alverde NATURKOSMETIK Seifenstück Pflanzenölseife mit Lavendel, 100 g",100.0,g
+14,dm-website,"dmBio Früchte Müsli, Kids, 375 g",375.0,g
+15,dm-website,"Perwoll Feinwaschmittel für Wolle & Feines, 52 Wl",,
+16,dm-website,"Tempo Feuchtes Toilettenpapier sanft & frisch (2x42 St), 84 St",84.0,piece
+17,dm-website,"Lebepur Pflanzenpulver, Morning Boost, 100 g",100.0,g
+18,dm-website,"sebamed Shampoo Anti-Schuppen Plus, 200 ml",200.0,ml
+19,dm-website,"Rexona Antitranspirant Deospray Nonstop Protection Invisible Aqua, 150 ml",150.0,ml
+20,dm-website,"Freche Freunde Kindersnack Pancakes Banane ready-to-eat (4x2 Stück) ab 3 Jahren, 240 g",240.0,g
+21,dm-website,"oyess Handcreme Protect Matcha, 75 ml",75.0,ml
+22,dm-website,"alverde NATURKOSMETIK Flüssigseife Lavendel, Malve, 300 ml",300.0,ml
+23,dm-website,"Spee Vollwaschmittel Sensitive Gel, 20 Wl",,
+24,dm-website,"lavera NATURKOSMETIK Zahnpasta Sensitive & Repair, 75 ml",75.0,ml
+25,dm-website,"head&shoulders Shampoo Anti-Schuppen Citrus Fresh, 500 ml",500.0,ml
+26,dm-website,"Voelkel Ingwer Shot mit Vitamin C, 95 ml",95.0,ml
+27,dm-website,"NIVEA Antitranspirant Deo Roll-on Pearl & Beauty, 50 ml",50.0,ml
+28,dm-website,"babylove Mama Smoothie Apfel, Banane, Erdbeere & Holunder, 250 ml",250.0,ml
+29,dm-website,"Pampers premium protection Windeln Gr. 3 Midi (6-10 kg) Monatsbox, 204 St",204.0,piece
+30,dm-website,"babylove Quetschie Erdbeere & Heidelbeere in Apfel ab 1 Jahr, 100 g",100.0,g
+31,dm-website,"BE ROUTINE Handcreme Floral Intense, 50 ml",50.0,ml
+32,dm-website,"Colgate Zahnpasta Harry Potter Junior 6-12 Jahre, 75 ml",75.0,ml
+33,dm-website,"Palmolive Duschgel Mineral Massage, 250 ml",250.0,ml
+34,dm-website,"Milupa Anfangsmilch Pre Milumil von Geburt an, 1,2 kg",1200.0,g
+35,dm-website,"PANTENE PRO-V Shampoo Repair & Care, 300 ml",300.0,ml
+36,dm-website,"YOGI TEA Gewürztee ""Classic"" mit Zimt, Kardamom & Ingwer (17 Beutel), 37,4 g",37.4,g
+37,dm-website,"Balea med Shampoo Totes Meer Ultra Sensitive, 250 ml",250.0,ml
+38,dm-website,"Zewa Küchenrolle Wisch&Weg Sparblatt (4x74 Blatt), 4 St",4.0,piece
+39,dm-website,"NIVEA Antitranspirant Deo Roll-on Dry Comfort (6x50 ml), 300 ml",300.0,ml
+40,marktguru-offers,Dunlopillo Premium Ganzjahres-Bettdecke Life,,
+41,marktguru-offers,Weihenstephan Helles Alkoholfrei,,
+42,marktguru-offers,Rewe Back-Station Ciabatta,,
+43,marktguru-offers,Untouched-Water Mineralwasser,,
+44,marktguru-offers,Lenor All in 1 Pods Amethyst & Blütentraum,,
+45,marktguru-offers,Parkside Außenbesen,,
+46,marktguru-offers,Melitta Barista,,
+47,marktguru-offers,Rügenwalder Mühle Vegetarischer Aufschnitt,,
+48,marktguru-offers,Bad Reichenhaller Alpensalz,,
+49,marktguru-offers,thisisnobrand123 Candy Floss Zuckerwatte,,
+50,marktguru-offers,Gordon's London Dry Gin,,
+51,marktguru-offers,Coca-Cola Limonade,,
+52,marktguru-offers,Crelando Notizbuch,,
+53,marktguru-offers,Mike Mitchell's Jelly Beans,,
+54,marktguru-offers,WOW Hundenahrung,,
+55,marktguru-offers,Esmara Kids Jeans,,
+56,marktguru-offers,Mike Mitchell's Cocktail,,
+57,marktguru-offers,SilverCrest Slushy-Maker SESK 210 A1,,
+58,marktguru-offers,thisisnobrand123 Kopfsalat,,
+59,marktguru-offers,Rewe Bio Bio-Speisekartoffeln,,
+60,marktguru-offers,Parkside Wand- und Deckenschleifer PWDS 920 E5,,
+61,marktguru-offers,Funny Frisch Ofen Chips Paprika,,
+62,marktguru-offers,Coppenrath & Wiese Lust auf Kuchen,,
+63,marktguru-offers,Tekirdag Gold Rakisi,,
+64,marktguru-offers,thisisnobrand123 Eier Freilandhaltung,,
+65,marktguru-offers,Deluxe Dry Aged Rumpsteak,,
+66,marktguru-offers,Rewe Bio Bio Crispy Salatmix,,
+67,marktguru-offers,thisisnobrand123 Kopfsalat,,
+68,marktguru-offers,Home Ideas Cleaning Putzhelfer,,
+69,marktguru-offers,Denkmit Colorwaschmittel 3in1 Aktiv Caps,,
+70,marktguru-offers,thisisnobrand123 USB Ladegerät,,
+71,marktguru-offers,K-Classic Kartoffelgerichte,,
+72,marktguru-offers,Bench Gästehandtücher 4er-Set,4.0,piece
+73,marktguru-offers,Andechser Natur Bio-Fruchtjogurt,,
+74,marktguru-offers,Lidl Backshop Mini-Calzone Margherita,,
+75,marktguru-offers,Albi Fruchtsaft,,
+76,marktguru-offers,Well Well Tofu natur,,
+77,marktguru-offers,1001 Delights Kürbiskerne,,
+78,marktguru-offers,Rewe Back-Station Ciabatta,,
+79,marktguru-offers,Ur Krostitzer Pils,,
+80,open-prices,Somersby Cider - Blackberry,,
+81,open-prices,"Milsani Speisequark Magerstufe 0,2 % Fett",,
+82,open-prices,"Krombacher GT-Mobility - Tankstelle , KFZ-Service , Abschlepp- & Bergedienst",,
+83,open-prices,Aldi Butter Milsani,,
+84,open-prices,K classic Delikatess Apfelrotkohl,,
+85,open-prices,Gut bio Müsli Klassik Dinkel und Früchte,,
+86,open-prices,iglo Schlemmerfilet Italiano mit Tomate Mozzarella,,
+87,open-prices,Unibev Loops - Strawberry Cheesecake,,
+88,open-prices,"Milsani Schlagsahne, 30 % Fett",,
+89,open-prices,High Protein Vanilla & Topping,,
+90,open-prices,Iron maxx Clear Whey isolate Zero Drink,,
+91,open-prices,Lidl Regenbogen Forellenfilets,,
+92,open-prices,La Monegasque Avocadoöl,,
+93,open-prices,Melitta Auslese Klassisch,,
+94,open-prices,Ja! Harzer Käse klassisch,,
+95,open-prices,Frischli Leckermäulchen Milchquark - Erdbeer,,
+96,open-prices,Danone ALPRO® Dessert Soja Schokolade High Protein 200g,200.0,g
+97,open-prices,ALDI Grandessa confiture de fraise,,
+98,open-prices,Lorenz Salzbrezeln Minipack,,
+99,open-prices,Lidl rajčica mini grappolo,,
+100,open-prices,Mini Kartoffelklöße,,
+101,open-prices,Satori Frühlingsrollen Gemüse,,
+102,open-prices,Priva Anti Kalk Tabs,,
+103,open-prices,Hofglück Fleischwurst geräuchert,,
+104,open-prices,Somersby Sommersby- Zero Apfel Cider (alkoholfrei),,
+105,open-prices,Grandessa Blütenhonig,,
+106,open-prices,Mivolis Pferdesalbe,,
+107,open-prices,Reeva Instant Nudelgericht GEMÜSE,,
+108,open-prices,Alaska seelachs,,
+109,open-prices,Seitenbacher Energy-Müsli,,
+110,open-prices,k-bio Rote Beete Bio/ Kcl,,
+111,open-prices,Pizza Margherita,,
+112,open-prices,G&G Delikatess Paprika Lyoner,,
+113,open-prices,Rich Paprika Sauce nach ungarischer Art,,
+114,open-prices,"geröstete Mandel, ungesalzen",,
+115,open-prices,Aldi Baumkuchen - Vollmilchschokolade,,
+116,open-prices,ja! Hähnchen Filetstreifen,,
+117,open-prices,EDEKA Natives Olivenöl extra,,
+118,open-prices,Hofmaier Schweinebraten,,
+119,open-prices,Hello Kitty Socks,,
+120,open-prices,"Kaufland Bio Milch, haltbar, 1,5 %, Bio",,
+121,open-prices,Quellbrunn Mineralwasser medium,,
+122,open-prices,Rewe Bio Kichererbsen,,
+123,open-prices,Ja! Milchreis Vanille,,
+124,open-prices,Trader Joe's Pflaumen,,
+125,open-prices,EDEKA High Protein Joghurtzeugnis Himbeere Granatapfel,,
+126,open-prices,American Style Hamburger Buns,,
+127,open-prices,Kerrygold extra Butter & Rapsöl - ungesalzen,,
+128,open-prices,swirl Pure Air A 08,,
+129,open-prices,Gold Edition Edle Tropfen,,
+130,open-prices,Ibis Steinofen Baguette,,
+131,open-prices,Clarkys Stapelchips Original,,
+132,open-prices,Rosenkohl,,
+133,open-prices,Herr Kächele Steinpilz Maultaschen,,
+134,open-prices,MAGGI Fix für Geschnetzeltes Züricher Art,,
+135,open-prices,"Bergader Bergbauern Käse, würzig-nussig",,
+136,open-prices,Aldi Mehl Weizenmehl 405 2x,,
+137,open-prices,GUTES Land Sahne Joghurt Pur nach griechischer Art,,
+138,open-prices,Gutes Land Handkäse mit Edelschimmel,,
+139,open-prices,Heinz Bio Ketchup 500ml,500.0,ml
+140,open-prices,Hainich Gurken Cornichons,,
+141,open-prices,Femeg Wildlachsfilets handfiletiert,,
+142,open-prices,Biscuiterie Thijs Eierwaffeln gefüllt,,
+143,open-prices,Ja! Mayonaise,,
+144,open-prices,Fresh Fruits Grillmais,,
+145,open-prices,Berger-Schinken Pfeffer-Schinken,,
+146,open-prices,Biscoteria Schoko Waffeln,,
+147,open-prices,Eberswalde Saftfleisch,,
+148,open-prices,"ALDI FAIR Rohrzucker, Fairtrade Fein Dauertiefpreis 1.49€ 500-g-Packung 1kg 2.98€",500.0,g
+149,open-prices,Schokoliebe Erfrischungs Stäbchen Orangen & Zitronengeschmac,,
+150,rewe-bavaria,Pfanner Der Grüne Tee Zitrone-Kaktusfeige 2l,2000.0,ml
+151,rewe-bavaria,Heinz Einfach Lecker Mayonnaise 220ml,220.0,ml
+152,rewe-bavaria,yfood Trinkmahlzeit Salted Caramel 500ml,500.0,ml
+153,rewe-bavaria,Weihenstephan Vanille-Quark 500g,500.0,g
+154,rewe-bavaria,Oryza Spitzen-Langkorn-Reis 500g,500.0,g
+155,rewe-bavaria,REWE Beste Wahl Tortiglioni N°20 500g,500.0,g
+156,rewe-bavaria,Kölln Hafer-Müsli Rainbow Love 400g,400.0,g
+157,rewe-bavaria,Dr. Oetker Original Pudding Schokolade 3x37g,111.0,g
+158,rewe-bavaria,"J. Oppmann Sekt 0,2l",200.0,ml
+159,rewe-bavaria,Kaiserpalast Glückskekse 72g,72.0,g
+160,rewe-bavaria,Wilhelm Bradenburg Delikatess Krustenbraten gepökelt 80g,80.0,g
+161,rewe-bavaria,"Rotkäppchen Sekt alkoholfrei 0,75l",750.0,ml
+162,rewe-bavaria,Krüger Zitronentee Instant 400g,400.0,g
+163,rewe-bavaria,"Mionetto Prosecco Rosé DOC 0,75l",750.0,ml
+164,rewe-bavaria,"Kinder Cards 128g, 5 Stück",128.0,g
+165,rewe-bavaria,Frosch Essig Kalklöse-Essenz 300ml,300.0,ml
+166,rewe-bavaria,"Shatler's Cocktails Mojito 0,25l",250.0,ml
+167,rewe-bavaria,Lindt Lindor Schokolade Caramel & Salz 150g,150.0,g
+168,rewe-bavaria,Hellmann's Lime & Avocado Style Sauce vegan 250ml,250.0,ml
+169,rewe-bavaria,Alpro Soja-Dessert Caramel vegan 4x125g,500.0,g
+170,rewe-bavaria,"Gemischter Satz Weißwein Drei Junge Wilde trocken 0,75l",750.0,ml
+171,rewe-bavaria,Pedigree Biscrok Karton Multi Mix 500g,500.0,g
+172,rewe-bavaria,Wildes Land Puppy Rind m. Süßkartoffel 400g,400.0,g
+173,rewe-bavaria,Kneipp Naturkind Shampoo & Dusche Drachenkraft 200ml,200.0,ml
+174,rewe-bavaria,Verival Bio Cornflakes ungesüßt 250g,250.0,g
+175,rewe-bavaria,Rügenwalder Mühle Mühlen-Schinken zart 100g,100.0,g
+176,rewe-bavaria,Schwartau Schokosauce 125ml,125.0,ml
+177,rewe-bavaria,Mövenpick Maple Walnuts 200ml,200.0,ml
+178,rewe-bavaria,"Moselland Weißwein Riesling Hochgewächs lieblich 0,75l",750.0,ml
+179,rewe-bavaria,Ibero Grüne Oliven mit Paprikapaste & Mandeln 90g,90.0,g
+180,rewe-bavaria,Bauer Fruchtjoghurt Mango-Litschi 250g,250.0,g
+181,rewe-bavaria,"ja! Colorwaschmittel flüssig 1,1l 20WL",1100.0,ml
+182,rewe-bavaria,Dokas Entenbrust in Stückchen 70g,70.0,g
+183,rewe-bavaria,Tchibo Black 'n White 500g,500.0,g
+184,rewe-bavaria,Davert Bio Dinkel wie Reis im Kochbeutel 250g,250.0,g
+185,rewe-bavaria,Bruno Gelato Malaga Eis 900ml,900.0,ml
+186,rewe-bavaria,Wappenlese Rotwein lieblich 1l,1000.0,ml
+187,rewe-bavaria,Original Armbruster (Bauernspätzle) 250g,250.0,g
+188,rewe-bavaria,Mazzetti Bio Balsamico Original 250ml,250.0,ml
+189,rewe-bavaria,D'arbo Fruchtreich Waldbeeren 200g,200.0,g
+190,rewe-bavaria,Aeroxon Silberfischchen-Köderdose,,
+191,rewe-bavaria,ja! Packband Transparent 60 x 50 mm,,
+192,rewe-bavaria,Dr. Oetker Bistro Baguette Spéciale 250g,250.0,g
+193,rewe-bavaria,Kaba Kakao 400g,400.0,g
+194,rewe-bavaria,Koch's Sahnemeerrettich 135g,135.0,g
+195,rewe-bavaria,Biozentrale BioKids Bio Tomatenketchup 500ml,500.0,ml
+196,rewe-bavaria,REWE Beste Wahl Gefüllte Weinblätter mit Reis 200g,200.0,g
+197,rewe-bavaria,Vivess Seifenpads Mini 16 Stück,16.0,piece
+198,rewe-bavaria,"Sprite 0,5l",500.0,ml
+199,rewe-bavaria,Kühne Made for Meat Chipotle Burger Style 235ml,235.0,ml
+200,rewe-bavaria,Vilsa Bio Mineralwasser Naturelle 1l,1000.0,ml
+201,rewe-bavaria,Justino's Madeira Likörwein 1l,1000.0,ml
+202,rewe-bavaria,"Henri Delacote Crémant de Loire Brut 0,75l",750.0,ml
+203,rewe-bavaria,REWE Bio Datteln mit Stein 250g,250.0,g
+204,rewe-bavaria,REWE Feine Welt Trüffel Salami 80g,80.0,g
+205,rewe-bavaria,"Hella Kirsche 0,75l",750.0,ml
+206,rewe-bavaria,Huggies DryNites Pyjamahöschen Mädchen 8-15 Jahre 9 Stück,9.0,piece
+207,rewe-bavaria,ja! Kräuterbutter-Baguette 175g,175.0,g
+208,rewe-bavaria,Kühne Dressing Thousand-Islands-Dressing 500ml,500.0,ml
+209,rewe-bavaria,Oryza Milchreis 400g,400.0,g

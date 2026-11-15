@@ -22,9 +22,17 @@ _UNITS = {
 }
 _NUM = r"(\d+(?:[.,]\d+)?)"
 _UNIT_RE = r"(kg|gramm|gr|g|liter|ltr|cl|ml|l|stück|stk|st)\b"
-_MULTI = re.compile(rf"(\d+)\s*[x×]\s*{_NUM}\s*{_UNIT_RE}", re.I)
-_SINGLE = re.compile(rf"{_NUM}\s*{_UNIT_RE}", re.I)
+_GAP = r"(?:\s*|-)"   # "500 g", "500g", but also "500-g-Packung"
+_MULTI = re.compile(rf"(\d+)\s*[x×]\s*{_NUM}{_GAP}{_UNIT_RE}", re.I)
+_SINGLE = re.compile(rf"{_NUM}{_GAP}{_UNIT_RE}", re.I)
 _CA = re.compile(rf"ca\.?\s*{_NUM}\s*{_UNIT_RE}", re.I)
+# not a package size: weight range of the intended user "(9-15 kg)", "(15+ kg)"
+_WEIGHT_RANGE = re.compile(r"\(\s*[<>]?\s*\d+\s*(?:[-–]\s*\d+)?\s*\+?\s*(?:kg|g)\s*\)", re.I)
+# not a package size: a printed unit price "1kg 2.98€", "1l 6.65€", "(1 kg = 2,29 €)"
+_PRICE_REF = re.compile(r"\(?\s*\b1\s*(?:kg|l)\s*=?\s*\d+[.,]\d+\s*€\s*\)?", re.I)
+# dm style "Name (4x2 Stück) ..., 240 g": the trailing ", <size>" is the total content
+_TRAILING = re.compile(rf"(?<!\d),\s+{_NUM}\s*{_UNIT_RE}\s*$", re.I)
+_ER_PACK = re.compile(r"\b(\d+)er[- ]?(?:pack|set)\b", re.I)  # "8er-Pack" = 8 pieces
 # a reference unit price printed by the retailer, e.g. "(1 kg = 2,29 €)"
 _REF = re.compile(r"1\s*(kg|l)\s*=\s*(\d+(?:[.,]\d+)?)\s*€", re.I)
 
@@ -54,6 +62,15 @@ def parse_package_size(text: str | None) -> PackageSize | None:
     if not text or not isinstance(text, str):
         return None
     t = text.lower()
+    t = _PRICE_REF.sub(" ", _WEIGHT_RANGE.sub(" ", t))
+    tr = _TRAILING.search(t)
+    if tr:
+        base, mult = _UNITS[tr.group(2)]
+        trailing = PackageSize(_num(tr.group(1)) * mult, base)
+        earlier = _SINGLE.search(t[: tr.start()])
+        # a trailing piece count must not override an explicit weight/volume ("Kinder Cards 128g, 5 Stück")
+        if not (base == "piece" and earlier and _UNITS[earlier.group(2)][0] != "piece"):
+            return trailing
     # "1 Stück ca. 200 g": loose produce sold per piece with an approximate weight
     ca = _CA.search(t)
     if ca and "stück" in t:
@@ -69,6 +86,9 @@ def parse_package_size(text: str | None) -> PackageSize | None:
         qty = _num(m.group(1)) * mult
         if qty > 0:
             return PackageSize(qty, base)
+    er = _ER_PACK.search(t)
+    if er:
+        return PackageSize(float(er.group(1)), "piece")
     return None
 
 

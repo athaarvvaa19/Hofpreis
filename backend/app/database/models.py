@@ -83,6 +83,9 @@ class Product(Base):
     package_unit: Mapped[str | None] = mapped_column(String(10))    # g / ml / piece
     package_approximate: Mapped[bool] = mapped_column(Boolean, default=False)
     package_label: Mapped[str | None] = mapped_column(String(120))  # as printed by the source
+    # where the size came from: label (parsed from the listing) / ean_match (same EAN at another
+    # listing) / open_food_facts (lookup by EAN, ODbL, © Open Food Facts contributors)
+    size_source: Mapped[str | None] = mapped_column(String(20))
     image_url: Mapped[str | None] = mapped_column(String(400))
     product_group_id: Mapped[int | None] = mapped_column(ForeignKey("product_groups.id"), index=True)
     match_level: Mapped[str | None] = mapped_column(String(40))

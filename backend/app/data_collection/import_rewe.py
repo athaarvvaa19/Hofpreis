@@ -69,7 +69,8 @@ def run(csv_file: str, observed: str | None = None) -> dict:
                 brand=None if pd.isna(r.brand) else str(r.brand)[:120], ean=clean_ean(r.ean) if isinstance(r.ean, str) else None,
                 category_id=cat.id if cat else None, image_url=None if pd.isna(r.image) else r.image,
                 package_quantity=size.quantity if size else None, package_unit=size.base_unit if size else None,
-                package_approximate=size.approximate if size else False, package_label=str(r.grammage)[:120],
+                package_approximate=size.approximate if size else False,
+                size_source="label" if size else None, package_label=str(r.grammage)[:120],
             ), prods)
             # prefer the unit price REWE printed itself; else compute it
             ref = reference_unit_price(r.grammage)
