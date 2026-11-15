@@ -26,8 +26,13 @@ CHAINS = {
 }
 
 
+def canonical_chain(raw_name: str) -> tuple[str, str]:
+    """(canonical chain name, chain type) for a retailer label as written in a source."""
+    return CHAINS.get(raw_name.strip().lower(), (raw_name.strip(), "supermarket"))
+
+
 def get_chain(db: Session, raw_name: str, cache: dict) -> Chain:
-    name, ctype = CHAINS.get(raw_name.strip().lower(), (raw_name.strip(), "supermarket"))
+    name, ctype = canonical_chain(raw_name)
     if name in cache:
         return cache[name]
     chain = db.scalar(select(Chain).where(Chain.name == name))
