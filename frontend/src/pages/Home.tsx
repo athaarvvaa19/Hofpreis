@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Search, Info, LayoutGrid, List } from "lucide-react";
 import { api, euro, unitLabel, type CompareResponse, type SearchResponse, type Stats } from "../services/api";
 import PriceSource from "../components/PriceSource";
@@ -107,7 +107,7 @@ export default function Home() {
                     <div className="mt-2 text-2xl font-bold">
                       {euro(c.cheapest_unit_price!)}<span className="text-base font-normal text-stone-500"> / {unitLabel(c.unit)}</span>
                     </div>
-                    <div className="mt-1 text-sm text-stone-700">{c.cheapest.name} · {euro(c.cheapest.latest_price.price)}</div>
+                    <div className="mt-1 text-sm text-stone-700"><Link to={`/product/${c.cheapest.id}`} className="underline">{c.cheapest.name}</Link> · {euro(c.cheapest.latest_price.price)}</div>
                     <div className="mt-2"><PriceSource p={c.cheapest.latest_price} /></div>
                     <div className="mt-1 text-xs text-stone-400">{c.matches} matching listings</div>
                   </div>
@@ -134,7 +134,7 @@ export default function Home() {
                 <div key={p.id} className={grid ? "rounded-xl bg-white p-3 ring-1 ring-stone-200" : "flex flex-col gap-1 p-3 sm:flex-row sm:items-center sm:gap-4"}>
                   {p.image_url && <img src={p.image_url} alt="" loading="lazy" className={grid ? "mb-2 h-28 w-full object-contain" : "hidden h-12 w-12 object-contain sm:block"} />}
                   <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium">{p.name}</div>
+                    <div className="truncate font-medium"><Link to={`/product/${p.id}`} className="hover:underline">{p.name}</Link></div>
                     <div className="text-sm text-stone-500">{p.chain}{p.package ? ` · ${p.package}` : ""}{p.category ? ` · ${p.category}` : ""}</div>
                     {p.latest_price && <PriceSource p={p.latest_price} />}
                   </div>

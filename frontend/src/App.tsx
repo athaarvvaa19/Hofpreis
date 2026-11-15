@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
 import { ShoppingBasket } from "lucide-react";
 import Home from "./pages/Home";
+import ProductDetail from "./pages/ProductDetail";
 import Sources from "./pages/Sources";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -23,6 +24,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/sources" element={<Sources />} />
         </Routes>
       </main>

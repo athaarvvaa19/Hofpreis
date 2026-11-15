@@ -76,6 +76,7 @@ export const api = {
   search: (q: string, chain?: string) =>
     get<SearchResponse>(`/api/products/search?q=${encodeURIComponent(q)}&limit=60${chain ? `&chain=${encodeURIComponent(chain)}` : ""}`),
   compare: (q: string) => get<CompareResponse>(`/api/prices/compare?q=${encodeURIComponent(q)}`),
+  product: (id: number) => get<Product>(`/api/products/${id}`),
   history: (id: number) => get<Price[]>(`/api/products/${id}/history`),
   sources: () => get<Source[]>("/api/sources"),
   stats: () => get<Stats>("/api/stats"),
