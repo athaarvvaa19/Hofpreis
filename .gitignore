@@ -10,3 +10,8 @@ datasets/processed/*
 !datasets/processed/.gitkeep
 backend/app/ml/models/*.pkl
 .ipynb_checkpoints/
+
+HofPreis-datasets/
+datasets/raw/
+.DS_Store
+*.joblib

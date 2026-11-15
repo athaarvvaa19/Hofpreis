@@ -33,7 +33,7 @@ Prerequisites: Python 3.11+, Node 20+, Git, and Docker Desktop (or a local Postg
 
 **1. Database**
 ```bash
-docker compose up -d          # starts PostgreSQL on localhost:5432 (user/pass/db: hofpreis)
+docker compose up -d          # starts PostgreSQL on localhost:5433 (user/pass/db: hofpreis)
 ```
 
 **2. Datasets**
@@ -48,8 +48,8 @@ python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env
-python -m app.data_collection.import_german_supermarket_prices ../datasets/raw/german-supermarket-prices
-python -m app.data_collection.import_rewe ../datasets/raw/rewe-price-data/data/bavaria.csv
+python -m app.data_collection.import_german_supermarket_prices ../HofPreis-datasets/german-supermarket-prices   # or ../datasets/raw/...
+python -m app.data_collection.import_rewe ../HofPreis-datasets/rewe-price-data/bavaria.csv 2024-12-12        # date is mandatory: bavaria.csv last updated 12 Dec 2024
 uvicorn app.main:app --reload
 ```
 API docs: http://localhost:8000/docs. Running an importer again adds no duplicates.

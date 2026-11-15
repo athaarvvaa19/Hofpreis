@@ -11,7 +11,8 @@ What this data is, and is not:
   dm-website (drugstore). The sub-source is kept on every row.
 * Rows from marktguru-offers are stored as promotions.
 
-Run:  python -m app.data_collection.import_german_supermarket_prices ../datasets/raw/german-supermarket-prices
+Run:  python -m app.data_collection.import_german_supermarket_prices ../HofPreis-datasets/german-supermarket-prices
+(accepts <dir>/data/*.csv and <dir>/*.csv)
 """
 from __future__ import annotations
 
@@ -44,7 +45,8 @@ def _ean(v) -> str | None:
 
 
 def run(repo_dir: str) -> dict:
-    root = Path(repo_dir) / "data"
+    base = Path(repo_dir)
+    root = base / "data" if (base / "data" / "price_history.csv").exists() else base  # both layouts
     products = pd.read_csv(root / "prices.csv", dtype={"ean_barcode": str})
     history = pd.read_csv(root / "price_history.csv", dtype={"ean_barcode": str})
     cat_lookup = {(r.retailer, r.product_name): r.category for r in products.itertuples()}
