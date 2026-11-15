@@ -5,6 +5,7 @@ import { api, euro, unitLabel, type CompareResponse, type SearchResponse, type S
 import PriceSource from "../components/PriceSource";
 import MatchBadge from "../components/MatchBadge";
 import FlagBadges from "../components/FlagBadges";
+import { basketActions } from "../basket";
 
 const SUGGESTIONS = ["Tomatoes", "Milch", "Basmati rice", "Eggs", "Butter", "Bananas", "Käse", "Bread"];
 
@@ -113,10 +114,12 @@ export default function Home() {
                     <div className="mt-1 flex flex-wrap gap-1"><MatchBadge level={c.cheapest.match_level} confidence={c.cheapest.match_confidence} /><FlagBadges flags={c.cheapest.flags} /></div>
                     <div className="mt-2"><PriceSource p={c.cheapest.latest_price} /></div>
                     <div className="mt-1 text-xs text-stone-400">{c.matches} matching listings</div>
+                    <button onClick={() => basketActions.add({ label: c.cheapest!.name, product_id: c.cheapest!.id })} className="mt-2 rounded border border-stone-300 px-2 py-1 text-xs hover:bg-stone-50">Add to basket</button>
                   </div>
                 ))}
               </div>
             )}
+            <button onClick={() => basketActions.add({ label: search.query, query: search.query })} className="mt-3 rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-600">Add “{search.query}” to basket</button>
             {compare.mode === "group" && compare.group && (
               <p className="mt-3 text-sm text-stone-600">
                 Compared within a predicted product group: “{compare.group.name}” ({compare.group.members} listings).

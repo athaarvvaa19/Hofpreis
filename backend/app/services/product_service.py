@@ -168,17 +168,15 @@ def product_matches(db: Session, product_id: int) -> tuple[list[MatchOut], int |
 CORE_LEVELS = ('exact', 'same_product_size_unknown', 'same_variant_other_size')
 
 
-def compare_by_group(db: Session, query: str, pool: int = 300) -> tuple[list[ChainSummary], ProductGroup | None, int | None, list[ProductOut]] | None:
-    """Compare inside the predicted product group of the best-matching search result. None if no group applies."""
-    _, _, results = search_products(db, query, limit=pool, grocery_only=True)
-    anchor = next((r for r in results[:10] if r.product_group_id and r.latest_price), None)
-    if anchor is None:
-        return None
+def chains_for_group(db: Session, group_id: int, anchor_id: int | None = None) -> tuple[list[ChainSummary], list[ProductOut]]:
+    """Per-chain summary inside one predicted group: cheapest confident member per chain by unit price in the group's
+    dominant unit; listings with unknown size are shown separately and never ranked. Weaker "similar" links are returned
+    separately. Returns (summaries, similar)."""
     ids = list(db.scalars(select(Product.id).join(Chain, Chain.id == Product.chain_id)
-                          .where(Product.product_group_id == anchor.product_group_id, Chain.chain_type.in_(GROCERY_TYPES))))
+                          .where(Product.product_group_id == group_id, Chain.chain_type.in_(GROCERY_TYPES))))
     allm = [m for m in _products_out(db, ids).values() if m.latest_price]
     # only confident links are ranked; "similar product" links are listed separately
-    members = [m for m in allm if m.match_level in CORE_LEVELS or m.id == anchor.id]
+    members = [m for m in allm if m.match_level in CORE_LEVELS or m.id == anchor_id]
     similar = sorted((m for m in allm if m not in members), key=lambda m: -(m.match_confidence or 0))[:8]
     units = Counter(m.latest_price.unit_price_unit for m in members if m.latest_price.unit_price is not None and m.package_known)
     dominant = units.most_common(1)[0][0] if units else None
@@ -198,6 +196,16 @@ def compare_by_group(db: Session, query: str, pool: int = 300) -> tuple[list[Cha
             summaries.append(ChainSummary(chain=chain, cheapest=best, cheapest_unit_price=None, unit=None,
                                           matches=len(items), size_unknown=unknown[:3]))
     summaries.sort(key=lambda s: (s.cheapest_unit_price is None, s.cheapest_unit_price or 0))
+    return summaries, similar
+
+
+def compare_by_group(db: Session, query: str, pool: int = 300) -> tuple[list[ChainSummary], ProductGroup | None, int | None, list[ProductOut]] | None:
+    """Compare inside the predicted product group of the best-matching search result. None if no group applies."""
+    _, _, results = search_products(db, query, limit=pool, grocery_only=True)
+    anchor = next((r for r in results[:10] if r.product_group_id and r.latest_price), None)
+    if anchor is None:
+        return None
+    summaries, similar = chains_for_group(db, anchor.product_group_id, anchor.id)
     return summaries, db.get(ProductGroup, anchor.product_group_id), anchor.id, similar
 
 

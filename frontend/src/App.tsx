@@ -2,10 +2,17 @@ import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
 import { ShoppingBasket } from "lucide-react";
 import Home from "./pages/Home";
 import ProductDetail from "./pages/ProductDetail";
+import Basket from "./pages/Basket";
 import Sources from "./pages/Sources";
+import { useBasket } from "./basket";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-lg px-3 py-1.5 text-sm ${isActive ? "bg-brand-50 font-medium text-brand-700" : "text-stone-600 hover:text-ink"}`;
+
+function BasketLink() {
+  const n = useBasket().length;
+  return <NavLink to="/basket" className={navClass}>Basket{n > 0 ? ` (${n})` : ""}</NavLink>;
+}
 
 export default function App() {
   return (
@@ -17,6 +24,7 @@ export default function App() {
           </Link>
           <nav className="flex gap-1">
             <NavLink to="/" end className={navClass}>Compare</NavLink>
+            <BasketLink />
             <NavLink to="/sources" className={navClass}>Data sources</NavLink>
           </nav>
         </div>
@@ -25,6 +33,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/basket" element={<Basket />} />
           <Route path="/sources" element={<Sources />} />
         </Routes>
       </main>

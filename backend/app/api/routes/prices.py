@@ -1,11 +1,13 @@
 """Cross-chain comparison, chains, data sources and dataset statistics."""
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.database.models import Chain, DataSource, PriceObservation, Product
+from app.schemas.basket import BasketIn, BasketResponse
 from app.schemas.products import ChainOut, CompareResponse, SourceOut
+from app.services.basket import basket_compare
 from app.services.product_service import NOTE_GROUP, attach_flags, compare_by_chain, compare_by_group, group_info
 
 router = APIRouter(prefix="/api", tags=["prices"])
@@ -57,3 +59,10 @@ def stats(db: Session = Depends(get_db)):
         "oldest_observation": db.scalar(select(func.min(PriceObservation.observation_date))),
         "newest_observation": db.scalar(select(func.max(PriceObservation.observation_date))),
     }
+
+
+@router.post("/basket/compare", response_model=BasketResponse)
+def basket(body: BasketIn, db: Session = Depends(get_db)):
+    if not body.lines:
+        raise HTTPException(400, "The basket is empty")
+    return basket_compare(db, body)

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import PriceSource from "../components/PriceSource";
 import MatchBadge from "../components/MatchBadge";
 import FlagBadges from "../components/FlagBadges";
+import { basketActions } from "../basket";
 import { api, euro, type MatchesResponse, type Price, type Product } from "../services/api";
 
 // Simple dependency-free line chart. One point per dated price; different sources/regions
@@ -59,6 +60,7 @@ export default function ProductDetail() {
       <div className="mt-1 text-sm text-stone-600">
         {product.chain}{product.brand ? ` · ${product.brand}` : ""} · {product.package ?? "package size unknown"}
       </div>
+      <button onClick={() => basketActions.add({ label: product.name, product_id: product.id })} className="mt-3 rounded-lg bg-brand-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-600">Add to basket</button>
       {lp && (
         <div className="mt-4 rounded-xl border border-stone-200 bg-white p-4">
           <div className="text-3xl font-bold">{euro(lp.price)}</div>

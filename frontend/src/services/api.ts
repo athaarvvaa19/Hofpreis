@@ -102,7 +102,23 @@ export const api = {
   history: (id: number) => get<Price[]>(`/api/products/${id}/history`),
   sources: () => get<Source[]>("/api/sources"),
   stats: () => get<Stats>("/api/stats"),
+  basket: async (lines: BasketLineIn[]) => {
+    const res = await fetch("/api/basket/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lines }) });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return res.json() as Promise<BasketResponse>;
+  },
 };
+
+export interface BasketLineIn { query?: string; product_group_id?: number; product_id?: number; quantity: number }
+export interface ChainLine { line_index: number; status: string; product: Product | null; pack: string | null; quantity: number; unit_price: number | null; line_total: number | null }
+export interface ChainBasket {
+  chain: string; complete: boolean; total: number | null; partial_total: number | null; rank: number | null;
+  lines: ChainLine[]; missing: string[]; size_unknown: string[]; not_comparable: string[]; price_dates: string[];
+}
+export interface BasketResponse {
+  lines: { index: number; label: string; quantity: number; resolved: string; group_name: string | null; warnings: string[] }[];
+  chains: ChainBasket[]; cheapest_chain: string | null; note: string;
+}
 
 export const euro = (n: number) =>
   new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
