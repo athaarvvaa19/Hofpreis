@@ -1,0 +1,1194 @@
+{
+ "generated": "2026-12-11",
+ "A": {
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "aggregate": {
+   "rules": {
+    "precision": {
+     "mean": 0.7559450820382203,
+     "std": 0.054516731340281295
+    },
+    "recall": {
+     "mean": 0.7824118549745686,
+     "std": 0.04381405079131092
+    },
+    "f1": {
+     "mean": 0.7666165257435273,
+     "std": 0.018456854975202802
+    },
+    "pr_auc": {
+     "mean": 0.8142319264558256,
+     "std": 0.01891908390724943
+    },
+    "hard_neg_false_match": {
+     "mean": 0.14116693661540342,
+     "std": 0.04866435111162226
+    }
+   },
+   "fuzzy": {
+    "precision": {
+     "mean": 0.7644551613026109,
+     "std": 0.0504093620498717
+    },
+    "recall": {
+     "mean": 0.8113316296326222,
+     "std": 0.06376010000847233
+    },
+    "f1": {
+     "mean": 0.7845040470739968,
+     "std": 0.02698980192536471
+    },
+    "pr_auc": {
+     "mean": 0.7956012189076177,
+     "std": 0.04046833932959919
+    },
+    "hard_neg_false_match": {
+     "mean": 0.14099290961613073,
+     "std": 0.0425450723159047
+    }
+   },
+   "tfidf": {
+    "precision": {
+     "mean": 0.821281734800927,
+     "std": 0.030909177827000093
+    },
+    "recall": {
+     "mean": 0.8117648908712202,
+     "std": 0.041183609845627016
+    },
+    "f1": {
+     "mean": 0.8153408865770597,
+     "std": 0.014265135039662038
+    },
+    "pr_auc": {
+     "mean": 0.8975133753512221,
+     "std": 0.009050433185538722
+    },
+    "hard_neg_false_match": {
+     "mean": 0.09933575136556838,
+     "std": 0.023268425845155823
+    }
+   },
+   "classifier_no_price": {
+    "precision": {
+     "mean": 0.8268730901576472,
+     "std": 0.038352557571485084
+    },
+    "recall": {
+     "mean": 0.8334002575387303,
+     "std": 0.02992598503773948
+    },
+    "f1": {
+     "mean": 0.8291709207636009,
+     "std": 0.015624718752861151
+    },
+    "pr_auc": {
+     "mean": 0.9067610676879745,
+     "std": 0.018196887153805567
+    },
+    "hard_neg_false_match": {
+     "mean": 0.09814250481872762,
+     "std": 0.03311631748122677
+    }
+   }
+  },
+  "per_seed": {
+   "42": {
+    "rules": {
+     "precision": 0.7615384615384615,
+     "recall": 0.7644787644787645,
+     "f1": 0.7630057803468208,
+     "pr_auc": 0.7972831574821553,
+     "hard_neg_false_match": 0.14639905548996457,
+     "threshold": 0.25
+    },
+    "fuzzy": {
+     "precision": 0.7738970588235294,
+     "recall": 0.8127413127413128,
+     "f1": 0.7928436911487758,
+     "pr_auc": 0.8070961801244566,
+     "hard_neg_false_match": 0.14403778040141677,
+     "threshold": 0.8462
+    },
+    "tfidf": {
+     "precision": 0.8125,
+     "recall": 0.8281853281853282,
+     "f1": 0.8202676864244742,
+     "pr_auc": 0.8930976730941413,
+     "hard_neg_false_match": 0.11688311688311688,
+     "threshold": 0.6828
+    },
+    "classifier_no_price": {
+     "precision": 0.861995753715499,
+     "recall": 0.7837837837837838,
+     "f1": 0.8210313447927199,
+     "pr_auc": 0.8853451128693283,
+     "hard_neg_false_match": 0.07674144037780402,
+     "threshold": 0.4364
+    }
+   },
+   "43": {
+    "rules": {
+     "precision": 0.7506775067750677,
+     "recall": 0.8171091445427728,
+     "f1": 0.7824858757062146,
+     "pr_auc": 0.8244447691578729,
+     "hard_neg_false_match": 0.13146233382570163,
+     "threshold": 0.2
+    },
+    "fuzzy": {
+     "precision": 0.6785714285714286,
+     "recall": 0.8967551622418879,
+     "f1": 0.772554002541296,
+     "pr_auc": 0.8507014196736443,
+     "hard_neg_false_match": 0.21270310192023634,
+     "threshold": 0.7451
+    },
+    "tfidf": {
+     "precision": 0.8107344632768362,
+     "recall": 0.8466076696165191,
+     "f1": 0.8282828282828283,
+     "pr_auc": 0.8984114743730071,
+     "hard_neg_false_match": 0.09896602658788774,
+     "threshold": 0.6572
+    },
+    "classifier_no_price": {
+     "precision": 0.844311377245509,
+     "recall": 0.831858407079646,
+     "f1": 0.8380386329866271,
+     "pr_auc": 0.9179419030119452,
+     "hard_neg_false_match": 0.07533234859675036,
+     "threshold": 0.2218
+    }
+   },
+   "44": {
+    "rules": {
+     "precision": 0.6683848797250859,
+     "recall": 0.8276595744680851,
+     "f1": 0.7395437262357415,
+     "pr_auc": 0.7926075053028354,
+     "hard_neg_false_match": 0.22093023255813954,
+     "threshold": 0.2
+    },
+    "fuzzy": {
+     "precision": 0.7805383022774327,
+     "recall": 0.8021276595744681,
+     "f1": 0.7911857292759706,
+     "pr_auc": 0.7558200530373249,
+     "hard_neg_false_match": 0.12325581395348838,
+     "threshold": 0.8621
+    },
+    "tfidf": {
+     "precision": 0.7811244979919679,
+     "recall": 0.8276595744680851,
+     "f1": 0.8037190082644629,
+     "pr_auc": 0.8885300663465463,
+     "hard_neg_false_match": 0.12674418604651164,
+     "threshold": 0.6828
+    },
+    "classifier_no_price": {
+     "precision": 0.8418803418803419,
+     "recall": 0.8382978723404255,
+     "f1": 0.8400852878464818,
+     "pr_auc": 0.8961392691780421,
+     "hard_neg_false_match": 0.08372093023255814,
+     "threshold": 0.3105
+    }
+   },
+   "45": {
+    "rules": {
+     "precision": 0.7861915367483296,
+     "recall": 0.7844444444444445,
+     "f1": 0.7853170189098999,
+     "pr_auc": 0.8376423161611166,
+     "hard_neg_false_match": 0.11231884057971014,
+     "threshold": 0.25
+    },
+    "fuzzy": {
+     "precision": 0.8122270742358079,
+     "recall": 0.8266666666666667,
+     "f1": 0.8193832599118943,
+     "pr_auc": 0.8090320984014185,
+     "hard_neg_false_match": 0.10386473429951691,
+     "threshold": 0.8387
+    },
+    "tfidf": {
+     "precision": 0.8398169336384439,
+     "recall": 0.8155555555555556,
+     "f1": 0.8275084554678692,
+     "pr_auc": 0.9123806786619808,
+     "hard_neg_false_match": 0.08454106280193237,
+     "threshold": 0.6798
+    },
+    "classifier_no_price": {
+     "precision": 0.823404255319149,
+     "recall": 0.86,
+     "f1": 0.841304347826087,
+     "pr_auc": 0.9315165028385488,
+     "hard_neg_false_match": 0.10024154589371981,
+     "threshold": 0.2309
+    }
+   },
+   "46": {
+    "rules": {
+     "precision": 0.812933025404157,
+     "recall": 0.7183673469387755,
+     "f1": 0.7627302275189599,
+     "pr_auc": 0.8191818841751483,
+     "hard_neg_false_match": 0.09472422062350119,
+     "threshold": 0.2273
+    },
+    "fuzzy": {
+     "precision": 0.7770419426048565,
+     "recall": 0.7183673469387755,
+     "f1": 0.7465535524920467,
+     "pr_auc": 0.7553563433012437,
+     "hard_neg_false_match": 0.1211031175059952,
+     "threshold": 0.88
+    },
+    "tfidf": {
+     "precision": 0.8622327790973872,
+     "recall": 0.7408163265306122,
+     "f1": 0.7969264544456641,
+     "pr_auc": 0.8951469842804358,
+     "hard_neg_false_match": 0.06954436450839328,
+     "threshold": 0.69
+    },
+    "classifier_no_price": {
+     "precision": 0.7627737226277372,
+     "recall": 0.8530612244897959,
+     "f1": 0.8053949903660886,
+     "pr_auc": 0.9028625505420079,
+     "hard_neg_false_match": 0.15467625899280577,
+     "threshold": 0.1498
+    }
+   }
+  }
+ },
+ "B": {
+  "n_pairs": 10952,
+  "n_boot": 2000,
+  "vs": {
+   "rules": {
+    "delta_f1": 0.06305966959762488,
+    "ci95": [
+     0.051050741228812424,
+     0.0757164053216119
+    ],
+    "share_boot_positive": 1.0,
+    "mcnemar_classifier_only_right": 613,
+    "mcnemar_baseline_only_right": 311,
+    "mcnemar_p": 4.073268142511358e-23
+   },
+   "fuzzy": {
+    "delta_f1": 0.04312475817335171,
+    "ci95": [
+     0.032059615059671656,
+     0.054210025185442795
+    ],
+    "share_boot_positive": 1.0,
+    "mcnemar_classifier_only_right": 511,
+    "mcnemar_baseline_only_right": 294,
+    "mcnemar_p": 2.6780647276208164e-14
+   },
+   "tfidf": {
+    "delta_f1": 0.013344346075420122,
+    "ci95": [
+     0.0026718036719778904,
+     0.023842201161379764
+    ],
+    "share_boot_positive": 0.9935,
+    "mcnemar_classifier_only_right": 351,
+    "mcnemar_baseline_only_right": 300,
+    "mcnemar_p": 0.05003618617623258
+   }
+  }
+ },
+ "C": [
+  {
+   "group": "sizes: both known, equal",
+   "pairs": 423,
+   "positives": 205,
+   "fuzzy": {
+    "precision": 0.9142857142857143,
+    "recall": 0.624390243902439,
+    "f1": 0.7420289855072464,
+    "false_match_rate": 0.05504587155963303
+   },
+   "tfidf": {
+    "precision": 0.8700564971751412,
+    "recall": 0.751219512195122,
+    "f1": 0.806282722513089,
+    "false_match_rate": 0.10550458715596331
+   },
+   "classifier_no_price": {
+    "precision": 0.7672413793103449,
+    "recall": 0.8682926829268293,
+    "f1": 0.8146453089244852,
+    "false_match_rate": 0.24770642201834864
+   }
+  },
+  {
+   "group": "sizes: both known, different",
+   "pairs": 563,
+   "positives": 9,
+   "fuzzy": {
+    "precision": 0.38095238095238093,
+    "recall": 0.8888888888888888,
+    "f1": 0.5333333333333333,
+    "false_match_rate": 0.023465703971119134
+   },
+   "tfidf": {
+    "precision": 0.5,
+    "recall": 0.8888888888888888,
+    "f1": 0.64,
+    "false_match_rate": 0.01444043321299639
+   },
+   "classifier_no_price": {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1": 0.8,
+    "false_match_rate": 0.0
+   }
+  },
+  {
+   "group": "sizes: at least one unknown",
+   "pairs": 9966,
+   "positives": 2053,
+   "fuzzy": {
+    "precision": 0.7595505617977528,
+    "recall": 0.8231855820750121,
+    "f1": 0.7900888265544647,
+    "false_match_rate": 0.06761026159484393
+   },
+   "tfidf": {
+    "precision": 0.8180929095354523,
+    "recall": 0.8149050170482222,
+    "f1": 0.8164958516349439,
+    "false_match_rate": 0.04701124731454569
+   },
+   "classifier_no_price": {
+    "precision": 0.8295177788602046,
+    "recall": 0.8295177788602046,
+    "f1": 0.8295177788602046,
+    "false_match_rate": 0.04423101225830911
+   }
+  },
+  {
+   "group": "same first word",
+   "pairs": 3005,
+   "positives": 1418,
+   "fuzzy": {
+    "precision": 0.8146582100070472,
+    "recall": 0.8152327221438646,
+    "f1": 0.8149453648219951,
+    "false_match_rate": 0.1657214870825457
+   },
+   "tfidf": {
+    "precision": 0.822569680489463,
+    "recall": 0.8533145275035261,
+    "f1": 0.8376600899965386,
+    "false_match_rate": 0.16446124763705103
+   },
+   "classifier_no_price": {
+    "precision": 0.8465791292328957,
+    "recall": 0.8638928067700987,
+    "f1": 0.8551483420593369,
+    "false_match_rate": 0.13988657844990549
+   }
+  },
+  {
+   "group": "different first word",
+   "pairs": 7947,
+   "positives": 849,
+   "fuzzy": {
+    "precision": 0.6928645294725957,
+    "recall": 0.7891637220259128,
+    "f1": 0.737885462555066,
+    "false_match_rate": 0.04184277261200338
+   },
+   "tfidf": {
+    "precision": 0.8148631029986962,
+    "recall": 0.7361601884570083,
+    "f1": 0.7735148514851485,
+    "false_match_rate": 0.020005635390250773
+   },
+   "classifier_no_price": {
+    "precision": 0.7843601895734598,
+    "recall": 0.7797408716136631,
+    "f1": 0.7820437093916125,
+    "false_match_rate": 0.02564102564102564
+   }
+  },
+  {
+   "group": "REWE involved",
+   "pairs": 8808,
+   "positives": 1420,
+   "fuzzy": {
+    "precision": 0.7188405797101449,
+    "recall": 0.6985915492957746,
+    "f1": 0.7085714285714285,
+    "false_match_rate": 0.05251759610178668
+   },
+   "tfidf": {
+    "precision": 0.7829398324447829,
+    "recall": 0.723943661971831,
+    "f1": 0.752286864251738,
+    "false_match_rate": 0.038576069301570114
+   },
+   "classifier_no_price": {
+    "precision": 0.7556980056980057,
+    "recall": 0.7471830985915493,
+    "f1": 0.7514164305949008,
+    "false_match_rate": 0.04642663779101245
+   }
+  },
+  {
+   "group": "no REWE (other chains only)",
+   "pairs": 2144,
+   "positives": 847,
+   "fuzzy": {
+    "precision": 0.8290258449304175,
+    "recall": 0.9846517119244392,
+    "f1": 0.9001618996222343,
+    "false_match_rate": 0.13261372397841173
+   },
+   "tfidf": {
+    "precision": 0.8724324324324324,
+    "recall": 0.9527744982290437,
+    "f1": 0.9108352144469526,
+    "false_match_rate": 0.09097918272937548
+   },
+   "classifier_no_price": {
+    "precision": 0.9312288613303269,
+    "recall": 0.9752066115702479,
+    "f1": 0.9527104959630911,
+    "false_match_rate": 0.047031611410948346
+   }
+  },
+  {
+   "group": "short names (\u2264 3 words)",
+   "pairs": 4931,
+   "positives": 1101,
+   "fuzzy": {
+    "precision": 0.7132921174652241,
+    "recall": 0.8383287920072662,
+    "f1": 0.7707724425887265,
+    "false_match_rate": 0.09686684073107049
+   },
+   "tfidf": {
+    "precision": 0.8200371057513914,
+    "recall": 0.8029064486830154,
+    "f1": 0.8113813675998164,
+    "false_match_rate": 0.05065274151436031
+   },
+   "classifier_no_price": {
+    "precision": 0.797918473547268,
+    "recall": 0.8356039963669392,
+    "f1": 0.8163265306122449,
+    "false_match_rate": 0.0608355091383812
+   }
+  },
+  {
+   "group": "longer names (4+ words)",
+   "pairs": 6021,
+   "positives": 1166,
+   "fuzzy": {
+    "precision": 0.8269230769230769,
+    "recall": 0.774442538593482,
+    "f1": 0.7998228520814881,
+    "false_match_rate": 0.03892893923789907
+   },
+   "tfidf": {
+    "precision": 0.8198275862068966,
+    "recall": 0.8156089193825042,
+    "f1": 0.8177128116938951,
+    "false_match_rate": 0.04304840370751802
+   },
+   "classifier_no_price": {
+    "precision": 0.8497363796133568,
+    "recall": 0.8293310463121784,
+    "f1": 0.8394097222222222,
+    "false_match_rate": 0.03522142121524202
+   }
+  },
+  {
+   "group": "identical normalised names",
+   "pairs": 599,
+   "positives": 585,
+   "fuzzy": {
+    "precision": 0.9766277128547579,
+    "recall": 1.0,
+    "f1": 0.9881756756756757,
+    "false_match_rate": 1.0
+   },
+   "tfidf": {
+    "precision": 0.9766277128547579,
+    "recall": 1.0,
+    "f1": 0.9881756756756757,
+    "false_match_rate": 1.0
+   },
+   "classifier_no_price": {
+    "precision": 0.9766277128547579,
+    "recall": 1.0,
+    "f1": 0.9881756756756757,
+    "false_match_rate": 1.0
+   }
+  },
+  {
+   "group": "pair type: positive",
+   "pairs": 2267,
+   "positives": 2267,
+   "fuzzy": {
+    "recall": 0.8054697838553154
+   },
+   "tfidf": {
+    "recall": 0.8094397882664314
+   },
+   "classifier_no_price": {
+    "recall": 0.8323775915306573
+   }
+  },
+  {
+   "group": "pair type: hard_sim",
+   "pairs": 4046,
+   "positives": 0,
+   "fuzzy": {
+    "false_match_rate": 0.13816114681166583
+   },
+   "tfidf": {
+    "false_match_rate": 0.09960454770143351
+   },
+   "classifier_no_price": {
+    "false_match_rate": 0.09886307464162135
+   }
+  },
+  {
+   "group": "pair type: random",
+   "pairs": 4639,
+   "positives": 0,
+   "fuzzy": {
+    "false_match_rate": 0.0002155636990730761
+   },
+   "tfidf": {
+    "false_match_rate": 0.0
+   },
+   "classifier_no_price": {
+    "false_match_rate": 0.0008622547962923044
+   }
+  }
+ ],
+ "D": {
+  "false_matches": {
+   "n": 404,
+   "causes": {
+    "identical normalised names (no feature can separate them)": {
+     "n": 14,
+     "share": 0.034653465346534656,
+     "base_rate": 0.0016119746689694876,
+     "lift": 21.49752475247525
+    },
+    "one name's words contained in the other's (token_set = 1), e.g. brand on one side only": {
+     "n": 166,
+     "share": 0.41089108910891087,
+     "base_rate": 0.0337363270005757,
+     "lift": 12.179485013347751
+    },
+    "size unknown on at least one side": {
+     "n": 342,
+     "share": 0.8465346534653465,
+     "base_rate": 0.8460564191134139,
+     "lift": 1.000565251135892
+    },
+    "sizes known and different": {
+     "n": 8,
+     "share": 0.019801980198019802,
+     "base_rate": 0.1288428324697755,
+     "lift": 0.1536909723143896
+    },
+    "non-size numbers in both names disagree (variant, e.g. diaper size, flour type)": {
+     "n": 7,
+     "share": 0.017326732673267328,
+     "base_rate": 0.012204951065054691,
+     "lift": 1.4196478610125165
+    }
+   }
+  },
+  "missed_matches": {
+   "n": 380,
+   "causes": {
+    "low word overlap (token_set < 0.6): other language, missing brand, retailer wording": {
+     "n": 67,
+     "share": 0.1763157894736842,
+     "base_rate": 0.03440670489633877,
+     "lift": 5.124460188933873
+    },
+    "different first word (brand on one side only, or reordered)": {
+     "n": 187,
+     "share": 0.4921052631578947,
+     "base_rate": 0.3745037494486105,
+     "lift": 1.3140195896100675
+    },
+    "size unknown on at least one side": {
+     "n": 333,
+     "share": 0.8763157894736842,
+     "base_rate": 0.8972209969122188,
+     "lift": 0.9767000465766185
+    },
+    "sizes parsed as different (multipack vs unit, rounding)": {
+     "n": 20,
+     "share": 0.05263157894736842,
+     "base_rate": 0.012351124834583149,
+     "lift": 4.261278195488722
+    },
+    "non-size numbers in both names disagree": {
+     "n": 2,
+     "share": 0.005263157894736842,
+     "base_rate": 0.002646669607410675,
+     "lift": 1.98859649122807
+    }
+   }
+  },
+  "note": "Buckets overlap (a pair can be in several). Computed by rules over all pooled test errors, not by reading them. 'Base rate' is how common the condition is among all negative pairs (for false matches) or all positive pairs (for missed matches); 'lift' = share among errors / base rate: a cause matters when its lift is well above 1."
+ },
+ "examples": {
+  "false_matches": [
+   {
+    "a_chain": "Lidl",
+    "a_name": "Appel Zarte Filets vom Hering",
+    "b_chain": "ALDI",
+    "b_name": "Appel Zarte Filets vom Hering",
+    "s_classifier_no_price": 0.99,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "ALDI",
+    "a_name": "Zarte Filets vom Hering",
+    "b_chain": "Netto",
+    "b_name": "Zarte Filets vom Hering",
+    "s_classifier_no_price": 0.99,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Zarte Filets vom Hering",
+    "b_chain": "ALDI",
+    "b_name": "Appel Zarte Filets vom Hering",
+    "s_classifier_no_price": 0.978,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Erdn\u00fcsse pikant gew\u00fcrzt",
+    "b_chain": "Lidl",
+    "b_name": "Alesto Erdn\u00fcsse, pikant gew\u00fcrzt",
+    "s_classifier_no_price": 0.971,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "HIT",
+    "a_name": "Hengstenberg KNAX Gew\u00fcrzgurken",
+    "b_chain": "REWE",
+    "b_name": "Hengstenberg Knax Gew\u00fcrzgurken 185g",
+    "s_classifier_no_price": 0.92,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Funny frisch Chipsfrisch ungarisch",
+    "b_chain": "REWE",
+    "b_name": "Funny-frisch Chipsfrisch ungarisch 215g",
+    "s_classifier_no_price": 0.916,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   }
+  ],
+  "missed_matches": [
+   {
+    "a_chain": "tegut",
+    "a_name": "Obazda klassisch",
+    "b_chain": "REWE",
+    "b_name": "Alpenhain Obazda 125g",
+    "s_classifier_no_price": 0.003,
+    "s_fuzzy": 0.545,
+    "fz_token_set": 0.545,
+    "label": 1
+   },
+   {
+    "a_chain": "Kaufland",
+    "a_name": "Sch\u00e4r PAIN CAMPAGNARD AUX GRAINES - Grandes tranches aux graines",
+    "b_chain": "REWE",
+    "b_name": "Sch\u00e4r Landbrot Mehrkorn glutenfrei 250g",
+    "s_classifier_no_price": 0.004,
+    "s_fuzzy": 0.404,
+    "fz_token_set": 0.404,
+    "label": 1
+   },
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Cantine Caviro Tavernello White Wine 1LT",
+    "b_chain": "REWE",
+    "b_name": "Tavernello Wei\u00dfwein Tafelwein trocken 1l",
+    "s_classifier_no_price": 0.004,
+    "s_fuzzy": 0.642,
+    "fz_token_set": 0.642,
+    "label": 1
+   },
+   {
+    "a_chain": "dm",
+    "a_name": "Zewa K\u00fcchenrolle Wisch&Weg eXtra Lang (2x86 Blatt), 2 St",
+    "b_chain": "REWE",
+    "b_name": "Zewa Wisch & Weg extra lang Original 2x86 Blatt",
+    "s_classifier_no_price": 0.02,
+    "s_fuzzy": 0.889,
+    "fz_token_set": 0.889,
+    "label": 1
+   },
+   {
+    "a_chain": "EDEKA",
+    "a_name": "Langnese Capri Das Original",
+    "b_chain": "REWE",
+    "b_name": "Langnese Capri Orangenfruchteis 9x55ml",
+    "s_classifier_no_price": 0.031,
+    "s_fuzzy": 0.683,
+    "fz_token_set": 0.683,
+    "label": 1
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Klosterfrau Eisen+Fols\u00e4ure+Vitamin C",
+    "b_chain": "REWE",
+    "b_name": "Taxofit Direkt Eisen + Fols\u00e4ure + Vitamin C 30g, 20 Portionen",
+    "s_classifier_no_price": 0.04,
+    "s_fuzzy": 0.8,
+    "fz_token_set": 0.8,
+    "label": 1
+   }
+  ],
+  "classifier_right_fuzzy_wrong": [
+   {
+    "a_chain": "Lidl",
+    "a_name": "Alpenmilch",
+    "b_chain": "REWE",
+    "b_name": "Milka darkmilk Schokolade Dunkle Alpenmilch 85g",
+    "s_classifier_no_price": 0.211,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Alpenmilch",
+    "b_chain": "REWE",
+    "b_name": "Milka Schokolade Alpenmilch 100g",
+    "s_classifier_no_price": 0.202,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "ALDI",
+    "a_name": "Tomaten",
+    "b_chain": "EDEKA",
+    "b_name": "EDEKA Bio Tomaten in St\u00fccke,Bio",
+    "s_classifier_no_price": 0.001,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "E-Center",
+    "a_name": "Teekanne Gr\u00fcner Tee",
+    "b_chain": "REWE",
+    "b_name": "Teekanne Gr\u00fcner Tee Ingwer-Orange 35g, 20 Beutel",
+    "s_classifier_no_price": 0.367,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Rougette Ofenk\u00e4se Pizza",
+    "b_chain": "EDEKA",
+    "b_name": "ROUGETTE Ofenk\u00e4se",
+    "s_classifier_no_price": 0.009,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   },
+   {
+    "a_chain": "Netto",
+    "a_name": "Listerine Mundsp\u00fclung",
+    "b_chain": "REWE",
+    "b_name": "Listerine Mundsp\u00fclung Cool Mint Mild Anti-Bakteriell 95ml",
+    "s_classifier_no_price": 0.363,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 0
+   }
+  ],
+  "classifier_wrong_fuzzy_right": [
+   {
+    "a_chain": "EDEKA",
+    "a_name": "R\u00fcgenwalder Frikadellen",
+    "b_chain": "REWE",
+    "b_name": "R\u00fcgenwalder M\u00fchle M\u00fchlen-Frikadellen klassisch 165g",
+    "s_classifier_no_price": 0.391,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   },
+   {
+    "a_chain": "Lidl",
+    "a_name": "Alpenmilch",
+    "b_chain": "Kaufland",
+    "b_name": "Ritter Sport Alpenmilch",
+    "s_classifier_no_price": 0.139,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   },
+   {
+    "a_chain": "Lidl",
+    "a_name": "Alpenmilch",
+    "b_chain": "REWE",
+    "b_name": "Ritter Sport Alpenmilch 100g",
+    "s_classifier_no_price": 0.304,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   },
+   {
+    "a_chain": "Lidl",
+    "a_name": "Haselnuss",
+    "b_chain": "REWE",
+    "b_name": "RITTER SPORT Haselnuss",
+    "s_classifier_no_price": 0.259,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   },
+   {
+    "a_chain": "Lidl",
+    "a_name": "Haselnuss",
+    "b_chain": "REWE",
+    "b_name": "Ritter Sport Haselnuss 100g",
+    "s_classifier_no_price": 0.431,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   },
+   {
+    "a_chain": "dm",
+    "a_name": "Frosch WC-Reiniger",
+    "b_chain": "REWE",
+    "b_name": "Frosch WC-Reiniger Himbeer-Essig 750ml",
+    "s_classifier_no_price": 0.423,
+    "s_fuzzy": 1.0,
+    "fz_token_set": 1.0,
+    "label": 1
+   }
+  ]
+ },
+ "E": {
+  "permutation_importance": [
+   {
+    "feature": "fz_partial",
+    "drop_in_pr_auc": 0.2959720693778064,
+    "std": 0.011561701916695269
+   },
+   {
+    "feature": "jaccard",
+    "drop_in_pr_auc": 0.17316752266331464,
+    "std": 0.015096376682117841
+   },
+   {
+    "feature": "tfidf_cos",
+    "drop_in_pr_auc": 0.059236003348266786,
+    "std": 0.010010111425557624
+   },
+   {
+    "feature": "fz_ratio",
+    "drop_in_pr_auc": 0.04413445566120441,
+    "std": 0.007155879944188663
+   },
+   {
+    "feature": "fz_token_sort",
+    "drop_in_pr_auc": 0.04067988084975477,
+    "std": 0.007438744027738814
+   },
+   {
+    "feature": "fz_token_set",
+    "drop_in_pr_auc": 0.031922855425099185,
+    "std": 0.004333735606397956
+   },
+   {
+    "feature": "num_jaccard",
+    "drop_in_pr_auc": 0.020372855217094032,
+    "std": 0.004117698492185117
+   },
+   {
+    "feature": "len_ratio",
+    "drop_in_pr_auc": 0.01605927339058849,
+    "std": 0.006687186839750926
+   },
+   {
+    "feature": "cat_match",
+    "drop_in_pr_auc": 0.010630155090177373,
+    "std": 0.002184301425817915
+   },
+   {
+    "feature": "size_ratio",
+    "drop_in_pr_auc": 0.006582455502632978,
+    "std": 0.002486860636234433
+   },
+   {
+    "feature": "first_token_eq",
+    "drop_in_pr_auc": 0.003255691608922184,
+    "std": 0.0012765203596534188
+   },
+   {
+    "feature": "size_both",
+    "drop_in_pr_auc": 0.0003547266193588916,
+    "std": 0.0003985744036499313
+   },
+   {
+    "feature": "pct_equal",
+    "drop_in_pr_auc": 4.278288960642973e-05,
+    "std": 0.0004947703393248337
+   },
+   {
+    "feature": "pct_both",
+    "drop_in_pr_auc": -6.942171664843233e-05,
+    "std": 6.947316782510027e-05
+   },
+   {
+    "feature": "size_same_unit",
+    "drop_in_pr_auc": -8.649376749413351e-05,
+    "std": 5.011692452705388e-05
+   }
+  ],
+  "threshold_sweep": [
+   {
+    "precision": 0.6839160839160839,
+    "recall": 0.944015444015444,
+    "f1": 0.7931873479318735,
+    "threshold": 0.1,
+    "predicted_matches": 715
+   },
+   {
+    "precision": 0.7655986509274874,
+    "recall": 0.8764478764478765,
+    "f1": 0.8172817281728173,
+    "threshold": 0.2,
+    "predicted_matches": 593
+   },
+   {
+    "precision": 0.8147448015122873,
+    "recall": 0.832046332046332,
+    "f1": 0.8233046800382043,
+    "threshold": 0.3,
+    "predicted_matches": 529
+   },
+   {
+    "precision": 0.8459958932238193,
+    "recall": 0.7953667953667953,
+    "f1": 0.8199004975124378,
+    "threshold": 0.4,
+    "predicted_matches": 487
+   },
+   {
+    "precision": 0.8798185941043084,
+    "recall": 0.749034749034749,
+    "f1": 0.8091762252346194,
+    "threshold": 0.5,
+    "predicted_matches": 441
+   },
+   {
+    "precision": 0.8928571428571429,
+    "recall": 0.6756756756756757,
+    "f1": 0.7692307692307693,
+    "threshold": 0.6,
+    "predicted_matches": 392
+   },
+   {
+    "precision": 0.9262536873156342,
+    "recall": 0.6061776061776062,
+    "f1": 0.7327887981330222,
+    "threshold": 0.7,
+    "predicted_matches": 339
+   },
+   {
+    "precision": 0.9335548172757475,
+    "recall": 0.5424710424710425,
+    "f1": 0.6862026862026862,
+    "threshold": 0.8,
+    "predicted_matches": 301
+   },
+   {
+    "precision": 0.9274809160305344,
+    "recall": 0.4691119691119691,
+    "f1": 0.6230769230769231,
+    "threshold": 0.9,
+    "predicted_matches": 262
+   },
+   {
+    "precision": 0.9354838709677419,
+    "recall": 0.3918918918918919,
+    "f1": 0.5523809523809524,
+    "threshold": 0.95,
+    "predicted_matches": 217
+   }
+  ],
+  "val_threshold": 0.4364
+ },
+ "F": {
+  "hidden_listings": 4080,
+  "true_pairs": 518,
+  "candidate_pairs": 388617,
+  "blocking_recall": 0.9884169884169884,
+  "cutoffs": {
+   "classifier_no_price": {
+    "t_hi": 0.5124,
+    "t_lo": 0.3993,
+    "precision_target": 0.95,
+    "n_val_pairs": 2088,
+    "n_val_equal_size": 97,
+    "precision_at_hi_equal_size": 1.0,
+    "n_at_hi_equal_size": 44,
+    "precision_at_lo_all": 0.8955613577023499,
+    "n_at_lo_all": 383,
+    "precision_in_similar_band": 0.5789473684210527,
+    "n_in_similar_band": 38
+   },
+   "fuzzy": {
+    "t_hi": 0.7423,
+    "t_lo": 0.7423
+   },
+   "tfidf": {
+    "t_hi": 0.6122,
+    "t_lo": 0.6122
+   }
+  },
+  "scorers": {
+   "classifier_no_price": {
+    "groups": 1842,
+    "listings_in_groups": 6267,
+    "links": 6080,
+    "group_recall": 0.584942084942085,
+    "group_pair_precision": 0.24293785310734464,
+    "group_pair_f1": 0.34329754298135834,
+    "evaluated_group_pairs": 1239,
+    "link_precision_by_level": {
+     "exact": {
+      "links": 379,
+      "same_barcode": 0.6279683377308707
+     },
+     "same_product_size_unknown": {
+      "links": 223,
+      "same_barcode": 0.22869955156950672
+     },
+     "same_variant_other_size": {
+      "links": 216,
+      "same_barcode": 0.009259259259259259
+     },
+     "similar_other_brand": {
+      "links": 278,
+      "same_barcode": 0.02158273381294964
+     }
+    },
+    "equal_size_precision": 0.4699248120300752,
+    "equal_size_pairs": 532,
+    "equal_size_recall": 0.580046403712297,
+    "equal_size_true_pairs": 431
+   },
+   "fuzzy": {
+    "groups": 2077,
+    "listings_in_groups": 9865,
+    "links": 13342,
+    "group_recall": 0.6274131274131274,
+    "group_pair_precision": 0.06263331394221447,
+    "group_pair_f1": 0.11389657572481242,
+    "evaluated_group_pairs": 5157,
+    "link_precision_by_level": {
+     "exact": {
+      "links": 614,
+      "same_barcode": 0.4364820846905538
+     },
+     "same_product_size_unknown": {
+      "links": 1726,
+      "same_barcode": 0.028389339513325607
+     },
+     "same_variant_other_size": {
+      "links": 383,
+      "same_barcode": 0.005221932114882507
+     },
+     "similar_other_brand": {
+      "links": 154,
+      "same_barcode": 0.0
+     }
+    },
+    "equal_size_precision": 0.33785450061652283,
+    "equal_size_pairs": 811,
+    "equal_size_recall": 0.6357308584686775,
+    "equal_size_true_pairs": 431
+   },
+   "tfidf": {
+    "groups": 2116,
+    "listings_in_groups": 8283,
+    "links": 10146,
+    "group_recall": 0.6428571428571429,
+    "group_pair_precision": 0.11059137988640161,
+    "group_pair_f1": 0.18871749390263218,
+    "evaluated_group_pairs": 2993,
+    "link_precision_by_level": {
+     "exact": {
+      "links": 552,
+      "same_barcode": 0.4891304347826087
+     },
+     "same_product_size_unknown": {
+      "links": 1210,
+      "same_barcode": 0.04214876033057851
+     },
+     "same_variant_other_size": {
+      "links": 305,
+      "same_barcode": 0.006557377049180328
+     },
+     "similar_other_brand": {
+      "links": 68,
+      "same_barcode": 0.0
+     }
+    },
+    "equal_size_precision": 0.42232277526395173,
+    "equal_size_pairs": 663,
+    "equal_size_recall": 0.6496519721577726,
+    "equal_size_true_pairs": 431
+   }
+  }
+ },
+ "conclusions": [
+  "- On pairs, the classifier's F1 (0.829) is above fuzzy (0.785, \u0394F1 +0.043, 95% CI [+0.032, +0.054]) and above TF-IDF (0.815, \u0394F1 +0.013, CI [+0.003, +0.024]).",
+  "- End to end, with barcodes hidden, the app pipeline puts 58% of the true pairs into one group. Where it claims the same article (equal known sizes) it is right 47% of the time (n = 532); the same pipeline with fuzzy scores groups 63% of the true pairs but is right on same-article claims only 34% of the time (n = 811). The broad precision, which also counts size-unknown pairs, is much lower for every scorer (classifier 24%, fuzzy 6%): generic names group different pack sizes, which is the main weakness of the groups and why size-unknown listings are never ranked.",
+  "- Model-made \"exact\" links share the hidden barcode in 63% of cases (n = 379; fuzzy: 44%). Some of the rest is barcode noise (same product, two EANs), but the level is too strong a claim without a barcode, so the app now labels model links \"likely same product\" and keeps \"same barcode\" for links backed by an EAN.",
+  "- Main error causes (D: most frequent cause with lift \u2265 2): false matches - \"one name's words contained in the other's (token_set = 1), e.g. brand on one side only\" (41% of them, 12.2\u00d7 its base rate); missed matches - \"low word overlap (token_set < 0.6): other language, missing brand, retailer wording\" (18%, 5.1\u00d7). Most missed matches fit no single rule, and both causes point to information the names do not carry (a brand field, the size), which only barcodes or better source data can supply.",
+  "- Price forecasting is not attempted: 98% of the price series have a single observation, so no model could be checked against the \"next price = last price\" baseline. It stays future work and needs weekly collection first.",
+  "- Without hand labels every number rests on barcode labels; the match levels \"same variant, other size\" and \"similar\" cannot be validated this way and stay labelled as model suggestions in the app."
+ ]
+}

@@ -12,7 +12,14 @@ const LEVELS: Record<string, { label: string; cls: string; tip: string }> = {
 
 export default function MatchBadge({ level, confidence }: { level: string | null; confidence: number | null }) {
   if (!level) return null;
-  const l = LEVELS[level] ?? { label: level, cls: "bg-stone-200 text-stone-700", tip: "" };
+  // Only a shared barcode (confidence 1.0) is shown as "same barcode". Model-made exact links were right in about 6 of 10
+  // cases when barcodes were hidden (documentation/sprint-4-results.md, part F), so they read "likely same product".
+  const byBarcode = level === "exact" && confidence != null && confidence >= 0.999;
+  const l = byBarcode
+    ? { label: "Same barcode", cls: "bg-emerald-100 text-emerald-800", tip: "Both listings carry the same barcode (EAN)." }
+    : level === "exact"
+      ? { label: "Likely same product", cls: "bg-emerald-50 text-emerald-800", tip: "Model predicts the same product and size (no shared barcode)." }
+      : LEVELS[level] ?? { label: level, cls: "bg-stone-200 text-stone-700", tip: "" };
   const pct = confidence != null ? ` ${Math.round(confidence * 100)}%` : "";
   return (
     <span className={`inline-block rounded px-1.5 py-0.5 text-xs font-medium ${l.cls}`}

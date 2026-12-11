@@ -3,5 +3,5 @@ pytest>=8.0
 httpx>=0.27
 matplotlib>=3.8
 jupyter>=1.0
-scikit-learn>=1.5
+scikit-learn==1.9.1  # the persisted matching model was saved with 1.9.1
 pyarrow>=16

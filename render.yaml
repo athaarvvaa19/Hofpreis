@@ -1,0 +1,25 @@
+# Render Blueprint (https://render.com/docs/blueprint-spec): one web service (Docker) + one PostgreSQL database.
+# After the first deploy, fill the database once from the web service's Shell tab:
+#   bash /app/scripts/seed_database.sh
+# (set SEED_INCLUDE_REWE=false first if REWE's terms do not allow showing its data publicly)
+services:
+  - type: web
+    name: hofpreis
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: hofpreis-db, property: connectionString }
+      - key: CORS_ORIGINS
+        value: ""
+      - key: ANTHROPIC_API_KEY      # optional: without it the assistant runs in rule-based offline mode
+        sync: false
+      - key: ASSISTANT_EFFORT
+        value: medium
+databases:
+  - name: hofpreis-db
+    databaseName: hofpreis
+    user: hofpreis
+    plan: basic-256mb

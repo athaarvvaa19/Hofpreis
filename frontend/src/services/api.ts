@@ -109,6 +109,16 @@ export const api = {
   },
 };
 
+export interface ChatMessage { role: "user" | "assistant"; content: string }
+export interface ToolCall { name: string; input: Record<string, unknown>; ok: boolean; summary: string }
+export interface ChatResponse { reply: string; mode: "llm" | "offline"; tool_calls: ToolCall[]; product_ids: number[]; notice: string | null }
+
+export async function chat(messages: ChatMessage[]): Promise<ChatResponse> {
+  const res = await fetch("/api/assistant/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }) });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json() as Promise<ChatResponse>;
+}
+
 export interface BasketLineIn { query?: string; product_group_id?: number; product_id?: number; quantity: number }
 export interface ChainLine { line_index: number; status: string; product: Product | null; pack: string | null; quantity: number; unit_price: number | null; line_total: number | null }
 export interface ChainBasket {

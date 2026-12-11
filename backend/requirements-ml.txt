@@ -1,5 +1,5 @@
 # Optional: pretrained multilingual embeddings for the matching experiments
 -r requirements.txt
-scikit-learn>=1.5
+scikit-learn==1.9.1  # the persisted matching model was saved with 1.9.1
 pyarrow>=16
 sentence-transformers>=3.0

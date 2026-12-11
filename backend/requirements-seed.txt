@@ -1,0 +1,4 @@
+# Needed only to fill the database (scripts/seed_database.sh): matching model and group building
+scikit-learn==1.9.1  # the persisted matching model was saved with 1.9.1
+scipy>=1.13
+joblib>=1.4

@@ -6,4 +6,5 @@ pydantic>=2.7
 pydantic-settings>=2.3
 pandas>=2.2
 rapidfuzz>=3.9
+anthropic>=2.20  # shopping assistant (optional at runtime: offline mode without a key)
 # notebooks / EDA

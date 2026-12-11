@@ -56,8 +56,11 @@ def _same_brand_proxy(na: str, nb: str) -> bool:
     return bool(fa and fa == fb) or fuzz.token_set_ratio(na, nb) >= 95
 
 
-def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict, stats_out: dict | None = None) -> pd.DataFrame:
-    """Score candidate pairs and assign levels. Returns edges (i, j, level, confidence, source)."""
+def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict, stats_out: dict | None = None, scorer=None) -> pd.DataFrame:
+    """Score candidate pairs and assign levels. Returns edges (i, j, level, confidence, source).
+    scorer(a, b, counterfactual_size=False) -> scores; default: the persisted classifier (the Sprint 4 evaluation
+    passes baseline scorers here to run the same pipeline with fuzzy / TF-IDF scores)."""
+    scorer = scorer or predict.score_pairs
     t_hi, t_lo = cut["t_hi"], cut["t_lo"]
     if "ptype" not in L.columns:
         L = L.assign(ptype=[taxonomy.product_type(c, n) for c, n in zip(L.category, L.name_normalized)])
@@ -67,8 +70,8 @@ def classify_pairs(L: pd.DataFrame, cands: pd.DataFrame, cut: dict, stats_out: d
     sk = (a.size_qty.notna() & b.size_qty.notna()).to_numpy()
     same_unit = sk & (a.size_unit == b.size_unit).to_numpy()
     equal = same_unit & (a.size_qty == b.size_qty).to_numpy()
-    s = predict.score_pairs(a, b)
-    s_cf = predict.score_pairs(a, b, counterfactual_size=True)
+    s = scorer(a, b)
+    s_cf = scorer(a, b, counterfactual_size=True)
     level, conf, src = [], [], []
     type_bad = 0
     for k in range(len(cands)):
@@ -248,7 +251,8 @@ def main() -> dict:
     digest = hashlib.sha256(json.dumps(sorted(zip(map(int, acc.i), map(int, acc.j), acc.level)), default=str).encode()).hexdigest()[:12]
     out = dict(model=meta["version"], cutoffs=meta["cutoffs"], blocking=rec, edges_before_grouping=len(edges), pre_grouping=extra, listings_with_known_type=int(L.ptype.notna().sum()),
                rejected_merges=rejected, write=w, stats=st, digest=digest)
-    REPORT.write_text(json.dumps(out, indent=1, default=float))
+    if REPORT.parent.is_dir():          # the documentation folder is not part of the production image
+        REPORT.write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))
     return out
 

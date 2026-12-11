@@ -21,7 +21,11 @@ Course timeline (two-week sprints, reviews on Mondays):
 ## Stretch goals (after Sprint 4)
 User accounts, saved shopping lists, price alerts, admin dashboard, multi-store route optimisation.
 
-## Status (updated 15 Nov 2026)
+## Status (updated 11 Dec 2026)
+- **Sprint 4: done.** Final evaluation vs baselines with significance tests, subgroup and error analysis, and an end-to-end pipeline test with barcodes hidden (`sprint-4-results.md`); AI shopping assistant with tool calls (`/assistant`); deployable image, Render blueprint and seed script (`deployment.md`); CI workflow. **Team decision: no hand labels**, so all evaluation uses barcode labels. **Forecasting: out of scope** (98% of series have one price).
+- Still open, all outside the code: a live deployment on the team's account, a decision on showing REWE data publicly, Hof shelf prices (optional, `weekly-collection.md`), the demo video and the pitch.
+
+## Status (15 Nov 2026, kept for history)
 - **Sprint 1: done.** **Sprint 2: done** except the 200 hand labels (template ready, to be labelled by the team), the Open Food Facts lookup (running, resumable) and the Hof price source (manual weekly CSV collection by the team, `documentation/weekly-collection.md`).
 - **Sprint 3: implemented** (matching in the app with levels, discount/anomaly flags, basket totals), see `documentation/sprint-3-results.md`. Open: cut-offs and group quality are not yet checked on hand labels; a first Hof price collection run is still to do.
 - **Sprint 4 (not started):** evaluation vs baselines on hand labels, error analysis, LLM shopping assistant, deployment. Forecasting stays out of scope unless weekly collection builds enough history.

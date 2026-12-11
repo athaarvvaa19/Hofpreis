@@ -15,7 +15,9 @@ from app.data_collection.common import canonical_chain
 from app.utils.text import clean_ean, normalize
 from app.utils.units import parse_package_size, reference_unit_price
 
-DATASETS = Path(__file__).resolve().parents[3] / "HofPreis-datasets"
+_REPO = Path(__file__).resolve().parents[3]
+# scripts/download_datasets.sh puts the data in datasets/raw/; older setups used a HofPreis-datasets/ folder
+DATASETS = next((p for p in (_REPO / "HofPreis-datasets", _REPO / "datasets" / "raw") if p.is_dir()), _REPO / "datasets" / "raw")
 REWE_OBSERVED = "2024-12-12"  # bavaria.csv last updated 12 Dec 2024 (stated by the project owner)
 
 
